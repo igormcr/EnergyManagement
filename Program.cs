@@ -20,6 +20,10 @@ namespace TsaEnergy
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
 
+            builder.Services.Configure<IdentityOptions>(options =>
+                options.SignIn.RequireConfirmedEmail = false);
+            
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
