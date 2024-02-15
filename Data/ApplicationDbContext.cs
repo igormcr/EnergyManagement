@@ -2,7 +2,10 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using NuGet.ContentModel;
+using TsaEnergy.Models.Entities;
 using TsaEnergy.Models;
+using Asset = TsaEnergy.Models.Entities.Asset;
 
 namespace TsaEnergy.Data
 {
@@ -12,8 +15,17 @@ namespace TsaEnergy.Data
             : base(options)
         {
         }
-
+        public DbSet<Asset> Asset { get; set; }
         // DbSet properties for your application entities can be added here if needed
+
+        //protected override void OnModelCreating(ModelBuilder modelBuilder)
+        //{
+        //    base.OnModelCreating(modelBuilder); // Call the base implementation if necessary
+
+        //    modelBuilder.Entity<Asset>().HasKey(a => a.idAsset);
+
+        //}
+
     }
 
     // You can keep the UserController class unchanged

@@ -10,6 +10,7 @@ namespace TsaEnergy.Models.Entities
 {
     public class Asset : TSADigital.Models.Entities._Base.Entity
     {
+        [Key]
         [DisplayName("Nível do Ativo")]
         public int idAsset { get; set; }
 
@@ -23,10 +24,10 @@ namespace TsaEnergy.Models.Entities
         [DisplayName("Nome reduzido")]
         public string shortName { get; set; }
 
-        [NotMapped]
-        public ICollection<Asset> AssetParents { get; set; }
-        [NotMapped]
-        public List<SelectListItem> AssetDocumentsOptions { get; set; }
+        //[NotMapped]
+        //public ICollection<Asset> AssetParents { get; set; }
+        //[NotMapped]
+        //public List<SelectListItem> AssetDocumentsOptions { get; set; }
     }
 }
 

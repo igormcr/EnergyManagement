@@ -9,9 +9,6 @@ namespace TSADigital.Models.Entities._Base
 {
     public class Entity
     {
-        [Key]
-        public int id { get; set; }
-
         [DisplayName("Criado por")]
         [ScaffoldColumn(false)]
         public string createdBy { get; set; }
