@@ -1,0 +1,1241 @@
+﻿@* @model TsaEnergy.Models.View.ViewAssetWiki *@
+
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/nav-tab.css" rel="stylesheet">
+<script src="~/lib/openlayers/OpenLayers.js"></script>
+<link href="~/lib/openlayers/ol.css" rel="stylesheet" />
+<script src="~/lib/openlayers/ol.js"></script>
+<script src="~/js/qrcode.js"></script>
+
+<!--Redimensionamento do Dashboard-->
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/jquery-ui.min.js"></script>
+<link href="~/css/jquery-ui.css" rel="stylesheet" />
+
+@* @{
+    // Recupere o ID da ViewBag ou de qualquer outra forma que esteja disponível na sua View
+    int id = ViewBag.Id;
+} *@
+
+<div class="card">
+    <div class="card-body">
+        <!-- HTML DO NAV TAB-->
+@*         <div class="row">
+            <h2 style="text-align: center;">@Model.asset.name</h2>
+        </div> *@
+
+
+
+        <!--TABs-->
+        <div class="col-md-12">
+
+            <div class="card-header tab-card-header">
+               <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link" id="one-tab" data-toggle="tab" href="#one" role="tab" aria-controls="One"
+                           onclick="toggleMyTabContentDisplay(); showWikiDiv(); disableExcept('one');" aria-selected="true">Documentos</a>
+                    </li>
+
+
+                    @*
+                    <li class="nav-item">
+                    <a class="nav-link" id="tree-tab" data-toggle="tab" href="#tree" role="tab" aria-controls="Tree"
+                    onclick="disableExcept('tree')" aria-selected="false">Configurações</a>
+                    </li>*@
+
+                    @*                    <li class="nav-item">
+                    <a href="@Url.Action("Create", "PanelsGrafanas", new { id = id })" class="btn">Criar Gráfico</a>
+                    </li>*@
+                </ul>
+            </div>
+        </div>
+
+
+
+        <div class="col-12">
+            <!-- Media -->
+            <br />
+            <div class="form-group" id="wikiDivToShow" style="display:none;">
+                <div style="display: flex; flex-direction: row; align-items: center;">
+                    <button type="button" id="adicionarDocumentoButton">
+                        Adicionar Documento
+                    </button>
+                    <button type="button" id="adicionarPastaButton" style="margin-left: 10px;">
+                        Adicionar Pasta
+                    </button>
+                </div>
+
+                <br />
+
+         
+
+                @* <span asp-validation-for="SelectedDocumentOption" class="text-danger"></span> *@
+
+            </div>
+
+        </div>
+        <!--SCRIPT DOS LEVELS DAS PASTAS-->
+        <script>
+            $(document).ready(function () {
+                // Mostra os itens do primeiro nível inicialmente
+                $('.level-0').show();
+                $('input[type=radio]').change(function () {
+                    // Obtém o nível do item selecionado
+                    var selectedLevel = $(this).data('level');
+
+                    // Oculta todos os itens dos níveis abaixo do selecionado
+                    $('.folder').hide();
+
+                    // Mostra os itens do nível selecionado e dos níveis anteriores
+                    for (var i = 0; i <= selectedLevel; i++) {
+                        $('.folder.level-' + i).show();
+                        $('.folder.level-' + (i + 1)).show(); // Mostra o próximo nível
+                    }
+                });
+            });
+        </script>
+        <!--STYLE DAS PASTAS-->
+        <style>
+            .folder {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px; /* Espaçamento inferior entre pastas */
+            }
+
+            .folder-icon {
+                width: 30px; /* Largura do ícone da pasta */
+                height: 40px; /* Altura do ícone da pasta */
+                background-color: #f9f9f9; /* Cor de fundo do ícone da pasta */
+                border: 1px solid #ccc; /* Borda do ícone da pasta */
+                border-radius: 5px; /* Arredondamento da borda do ícone da pasta */
+                margin-right: 10px; /* Espaçamento à direita do ícone da pasta */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+                .folder-icon img {
+                    max-width: 100%; /* Garante que a imagem do ícone da pasta se ajuste dentro do contêiner */
+                    max-height: 100%; /* Garante que a imagem do ícone da pasta se ajuste dentro do contêiner */
+                }
+
+            .folder-details {
+                border: 1px solid #ccc; /* Borda da pasta */
+                padding: 5px; /* Espaçamento interno da pasta */
+                color: #333; /* Cor do texto */
+                border-radius: 5px; /* Arredondamento da borda da pasta */
+                flex-grow: 1; /* Permite que o conteúdo da pasta ocupe o espaço restante */
+                display: flex;
+                align-items: center; /* Alinha o conteúdo verticalmente */
+                max-width: 200px; /* Largura máxima da pasta */
+                height: 50px; /* Altura da pasta */
+                overflow: hidden; /* Evita que o conteúdo ultrapasse o retângulo */
+            }
+
+            .folder-info {
+                flex-grow: 1; /* Permite que o conteúdo ocupe o espaço restante */
+            }
+
+                .folder-info strong {
+                    display: block; /* Faz com que os títulos fiquem em uma linha separada */
+                    font-weight: bold; /* Define o peso da fonte */
+                }
+
+                .folder-info span {
+                    display: block; /* Faz com que os valores fiquem em uma linha separada */
+                    overflow: hidden; /* Evita que os valores ultrapassem o retângulo */
+                    text-overflow: ellipsis; /* Adiciona reticências caso o texto seja muito longo */
+                    white-space: nowrap; /* Evita que o texto quebre em várias linhas */
+                }
+
+            .folder input[type="radio"] {
+                margin-right: 3px; /* Espaçamento à direita do botão de rádio */
+            }
+        </style>
+
+
+        <!--PASTAS DOS MODELOS-->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Obtém a parte final da URL para extrair o assetId
+                var url = window.location.href;
+                var assetId = parseInt(url.substring(url.lastIndexOf('/') + 1));
+
+                // Chama a função para carregar a lista de factoryModels assim que a página carregar
+                fetchFactoryModels(assetId);
+
+                function fetchFactoryModels(assetId) {
+                    // Faz uma solicitação AJAX para obter os factoryModels da sua API, passando o assetId
+                    $.get('/Wiki/GetFactoryModels', { assetId: assetId })
+                        .done(function (factoryModels) {
+                            // Atualiza a lista de factoryModels na página
+                            updateFactoryModelsList(factoryModels);
+                        })
+                        .fail(function () {
+                            console.error('Erro ao obter os factoryModels.');
+                        });
+                }
+
+                function updateFactoryModelsList(factoryModels) {
+                    var container = document.getElementById('selectContainer');
+                    container.innerHTML = ''; // Limpa o conteúdo anterior, se houver
+
+                    // Cria a lista
+                    var list = document.createElement('ul');
+
+                    // Adiciona cada factoryModel como um item na lista
+                    factoryModels.forEach(function (factoryModel) {
+                        var listItem = document.createElement('li');
+                        var link = document.createElement('a');
+
+                        // Aqui, você pode adicionar o nome do factoryModel como texto do link
+                        link.textContent = factoryModel.name; // Substitua 'name' pelo campo correto que contém o nome do factoryModel
+
+                        // Faz a solicitação AJAX para obter o caminho do factoryModel
+                        $.get('/Wiki/GetMediaPath', { id: factoryModel.id })
+                            .done(function (factoryModelPath) {
+                                // Verifica se o caminho do factoryModel foi obtido com sucesso
+                                if (factoryModelPath) {
+                                    // Remove a parte indesejada do caminho usando substring
+                                    var trimmedPath = factoryModelPath.substring("wwwroot".length);
+
+                                    // Gera o link com base no caminho do factoryModel
+                                    link.href = window.location.origin + trimmedPath;
+
+                                    // Adiciona o atributo target='_blank' para abrir em uma nova aba
+                                    link.target = '_blank';
+
+                                    // Adiciona o link ao listItem
+                                    listItem.appendChild(link);
+
+                                    // Adiciona o botão "Excluir" ao listItem
+                                    var deleteButton = document.createElement('button');
+                                    deleteButton.textContent = 'Excluir';
+                                    deleteButton.onclick = function () {
+                                        // Redireciona para a view de exclusão com o ID
+                                        window.location.href = '/Media/Delete/' + factoryModel.id;
+                                    };
+                                    listItem.appendChild(deleteButton);
+
+                                    // Adiciona o listItem à lista
+                                    list.appendChild(listItem);
+                                } else {
+                                    console.error('Erro ao obter o caminho do factoryModel.');
+                                }
+                            })
+                            .fail(function () {
+                                console.error('Erro na solicitação AJAX para obter o caminho do factoryModel.');
+                            });
+                    });
+
+                    // Adiciona a lista ao contêiner
+                    container.appendChild(list);
+
+                    container.style.display = 'block';
+                }
+            });
+        </script>
+        <!--SCRIPT DAS PASTAS-->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                var radioButtons = document.querySelectorAll('input[name="SelectedDocumentOption"]');
+                var selectContainer = document.getElementById('selectContainer');
+
+                radioButtons.forEach(function (radioButton) {
+                    radioButton.addEventListener('change', function () {
+                        if (this.value === 'documents') {
+                            var selectedName = this.getAttribute('data-name');
+                            fetchDocumentOptions(selectedName);
+                        } else {
+                            selectContainer.style.display = 'none';
+                        }
+                    });
+                });
+
+                function fetchDocumentOptions(selectedName) {
+                    $.get('/Wiki/GetDocumentOptions', { name: selectedName })
+                        .done(function (options) {
+                            updateDocumentOptionsList(options);
+                        })
+                        .fail(function () {
+                            console.error('Erro ao obter opções do documento');
+                        });
+                }
+
+                function updateDocumentOptionsList(options) {
+                    var container = document.getElementById('selectContainer');
+                    container.innerHTML = ''; // Limpa o conteúdo anterior, se houver
+
+                    // Flag para verificar se há pelo menos uma opção com conteúdo
+                    var hasContent = false;
+
+                    options.forEach(function (option) {
+                        // Se houver conteúdo em pelo menos uma opção, definimos a flag e saímos do loop
+                        if (optionHasContent(option)) {
+                            hasContent = true;
+                            return false; // Sai do loop forEach
+                        }
+                    });
+
+                    // Exibe a div somente se houver conteúdo
+                    if (hasContent) {
+                        // Cria a lista
+                        var list = document.createElement('ul');
+
+                        // Adiciona cada opção como um item na lista
+                        options.forEach(function (option) {
+                            var listItem = document.createElement('li');
+                            var link = document.createElement('a');
+
+                            link.textContent = option.text;
+
+                            // Faz a solicitação AJAX para obter o caminho da mídia
+                            $.get('/Wiki/GetMediaPath', { id: option.mediaId })
+                                .done(function (mediaPath) {
+                                    // Verifica se o caminho da mídia foi obtido com sucesso e se há conteúdo na opção
+                                    if (mediaPath && optionHasContent(option)) {
+                                        // Remove a parte indesejada do caminho usando substring
+                                        var trimmedPath = mediaPath.substring("wwwroot".length);
+
+                                        // Gera o link com base no caminho da mídia
+                                        link.href = window.location.origin + trimmedPath;
+
+                                        // Adiciona o atributo target='_blank' para abrir em uma nova aba
+                                        link.target = '_blank';
+
+                                        // Adiciona o link ao listItem
+                                        listItem.appendChild(link);
+
+                                        // Adiciona o botão "Excluir" ao listItem
+                                        var deleteButton = document.createElement('button');
+                                        deleteButton.textContent = 'Excluir';
+                                        deleteButton.onclick = function () {
+                                            // Redireciona para a view de exclusão com o ID
+                                            window.location.href = '/Media/Delete/' + option.mediaId;
+                                        };
+                                        listItem.appendChild(deleteButton);
+
+                                        // Adiciona o listItem à lista
+                                        list.appendChild(listItem);
+                                    } else {
+                                        console.error('Erro ao obter o caminho da mídia ou a opção não possui conteúdo.');
+                                    }
+                                })
+                                .fail(function () {
+                                    console.error('Erro na solicitação AJAX para obter o caminho da mídia.');
+                                });
+                        });
+
+                        // Adiciona a lista ao contêiner
+                        container.appendChild(list);
+                        container.style.display = 'block';
+
+                    }
+                }
+
+                // Função auxiliar para verificar se uma opção possui conteúdo
+                function optionHasContent(option) {
+                    // Substitua esta lógica pela verificação real do conteúdo da opção
+                    // por exemplo, verificando se option.text ou option.mediaId existe
+                    return option.text || option.mediaId;
+                }
+
+            });
+
+        </script>
+
+        <script>
+            function hasContentInUL() {
+                var ul = document.getElementById('selectContainer').querySelector('ul');
+
+                // Verifica se a ul existe e se possui pelo menos um <li> com conteúdo
+                return ul && Array.from(ul.children).some(function (li) {
+                    // Verifica se o <li> possui algum conteúdo
+                    return li.textContent.trim().length > 0;
+                });
+            }
+
+            // Função para exibir ou ocultar a div com base no conteúdo da ul
+            function toggleDivVisibility() {
+                var div = document.getElementById('selectContainer');
+
+                if (hasContentInUL()) {
+                    // Se a ul tiver <li> com conteúdo, mostra a div
+                    div.style.display = 'block';
+                } else {
+                    // Se a ul estiver vazia, oculta a div
+                    div.style.display = 'none';
+                }
+            }
+        </script>
+
+
+        <style>
+            /* Estilo para a lista de documentos*/
+            #selectContainer ul {
+                list-style-type: none;
+                padding: 0;
+            }
+
+            #selectContainer li {
+                border-bottom: 1px solid #ccc;
+                padding: 10px;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            #selectContainer a {
+                text-decoration: none;
+                color: #333;
+                font-weight: bold;
+            }
+
+            /* Estilo para o botão "Excluir" */
+            #selectContainer button {
+                background-color: #d9534f;
+                color: #fff;
+                border: none;
+                padding: 5px 10px;
+                cursor: pointer;
+            }
+        </style>
+
+
+        <div class="tab-content" id="myTabContent" style="display:block">
+
+            <!--Documentação e Pastas-->
+            <div class="tab-pane " id="one" role="tabpanel" aria-labelledby="one-tab">
+
+
+
+                <!-- Scripts css da media-->
+                <style>
+                    .video-container {
+                        display: flex;
+                        justify-content: center;
+                        flex-wrap: wrap;
+                    }
+
+                        .video-container .video {
+                            height: 10rem;
+                            width: 20rem;
+                            margin: 2rem;
+                            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .5);
+                            overflow: hidden;
+                            border-radius: 1rem;
+                        }
+
+                            .video-container .video video {
+                                height: 100%;
+                                width: 100%;
+                                object-fit: cover;
+                                outline: none;
+                                border: none;
+                                cursor: pointer;
+                            }
+
+                                .video-container .video video:hover {
+                                    transition: .1s linear;
+                                    transform: scale(1.1)
+                                }
+
+                            .video-container .video .active {
+                                position: fixed;
+                                top: 50%;
+                                left: 50%;
+                                transform: translate(-50%, -50%);
+                                height: auto;
+                                width: 80%;
+                                box-shadow: 0 0 0 100vh rgba(0, 0, 0, .7);
+                                z-index: 1;
+                            }
+
+                                .video-container .video .active:hover {
+                                    transition: none;
+                                    transform: translate(-50%, -50%) scale(1);
+                                }
+                </style>
+
+                <!-- Scripts css da media-->
+                <style>
+                    body {
+                        background-color: #eeeeee;
+                    }
+
+                    .main-tab {
+                        padding: 0px;
+                    }
+
+                    .main-section {
+                        font-family: 'Abel', sans-serif;
+                        background-color: #d2d2d2;
+                        padding: 15px 15px 15px 30px;
+                    }
+
+                    .document-left-list,
+                    .images-part {
+                        margin-top: -43px;
+                    }
+
+                        .document-left-list .document-list i {
+                            font-size: 45px;
+                            padding: 50px;
+                        }
+
+                        .document-left-list .document-list p {
+                            height: 60px;
+                        }
+
+                    .images-list img {
+                        width: 100%;
+                        height: 150px;
+                    }
+
+                    .nav-tabs,
+                    .nav-tabs:hover,
+                    .nav-tabs .nav-link {
+                        border: none;
+                    }
+
+                        .nav-tabs .nav-item.show .nav-link,
+                        .nav-tabs .nav-link.active {
+                            border: none;
+                            border-bottom: 5px solid #5D4C46 !important;
+                        }
+
+                    .document-list,
+                    .images-list {
+                        margin-top: 10px;
+                    }
+                </style>
+
+                <!--OLD-->
+                @*          <style>
+                .bottom-section {
+                border: 1px solid #000;
+                padding: 10px;
+                }
+                </style>
+                <style>
+                .bottom-section {
+                background-color: #f8f8f8;
+                padding: 20px;
+                }
+                </style> *@
+
+                <!--LISTA DOS ARQUIVOS-->
+                <style>
+                    .popup {
+                        position: absolute;
+                        top: 45%;
+                        left: 45%;
+                        transform: translate(-50%, -50%);
+                        width: 350px; /* Largura do contêiner */
+                        background-color: #f9f9f9;
+                        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra */
+                        padding: 20px; /* Espaçamento interno */
+                        border-radius: 5px; /* Bordas arredondadas */
+                        z-index: 0; /* Garante que o contêiner esteja abaixo das pastas */
+                        border: 2px solid #333; /* Contorno mais proeminente */
+                    }
+
+
+                        .popup h2 {
+                            margin: 0; /* Remove margem padrão do texto */
+                            font-size: 18px; /* Tamanho da fonte */
+                            color: #333; /* Cor do texto */
+                        }
+
+                </style>
+
+                <script>
+                    document.getElementById('one-tab').addEventListener('click', function () {
+                        document.getElementById('selectContainer').classList.toggle('show');
+                    });
+                </script>
+                <!-- Video Gallery - END -->
+                <br />
+                <div class="bottom-section" id="one" role="tabpanel" aria-labelledby="one-tab">
+                    <!-- Conteúdo das pastas aqui -->
+                    <div id="selectContainer" class="popup">
+                        <select id="selectDocumentOption"></select>
+                    </div>
+                </div>
+
+
+
+
+                <h3>
+                    <!--Modelo de Fábrica : @@Model.asset.FactoryModel.name-->
+                    @*Modelo de Fábrica : @(Model.asset.FactoryModel != null ? Model.asset.FactoryModel.name : "Sem modelo")*@
+                    <br>
+                </h3>
+                <div class="row" id="2">
+                    <div class="col-md-6">
+                        @*<h3>Videos  : @(Model.asset.FactoryModel != null ? Model.asset.FactoryModel.name : "Sem modelo")</h3>*@
+                        <div class="row">
+                            <div class="video-container">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <!-- Video Gallery - START -->
+                                        @* @foreach (var i in Model.medias)
+                                        {
+                                        @if (i.type.Replace("video/", "") == "mp4")
+                                        {
+                                        <div class="col-md-6">
+                                        <div class="video">
+                                        <video src="@Url.Action("..")@i.path" controls="controls"></video>
+                                        </div>
+                                        </div>
+                                        }
+                                        }*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                @*<h3>Documentos  : @(Model.asset.FactoryModel != null ? Model.asset.FactoryModel.name : "Sem modelo")</h3>*@
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    @*@foreach (var i in Model.factoryMedias)
+                                    {
+                                    @switch (i.Media.type)
+                                    {
+                                    case "pdf":
+                                    <div class="col-lg-2 text-center">
+                                    <div class="document-list border">
+                                    <a class="btn" href="@Url.Action("..")@i.Media.path" target="_blank">
+                                    <i class="far fa-file-pdf fa-3x"></i>
+                                    <p class="m-0 p-2 bg-danger text-white">@i.Media.name @i.Media.type</p>
+                                    </a>
+                                    </div>
+                                    </div>
+                                    break;
+                                    case "doc":
+                                    <div class="col-lg-2 text-center">
+                                    <div class="document-list border">
+                                    <a class="btn" href="@Url.Action("..")@i.Media.path" target="_blank">
+                                    <i class="far fa-file-word fa-3x"></i>
+                                    <p class="m-0 p-2 bg-primary text-white">@i.Media.name .doc</p>
+                                    </a>
+                                    </div>
+                                    </div>
+                                    break;
+                                    case "xlsx":
+                                    <div class="col-lg-2 text-center">
+                                    <div class="document-list border">
+                                    <a class="btn" href="@Url.Action("..")@i.Media.path" target="_blank">
+                                    <i class="far fa-file-excel fa-3x"></i>
+                                    <p class="m-0 p-2 bg-success text-white">@i.Media.name .xlsx</p>
+                                    </a>
+                                    </div>
+                                    </div>
+                                    break;
+                                    }
+                                    }*@
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                @*<h3>Imagens  : @(Model.asset.FactoryModel != null ? Model.asset.FactoryModel.name : "Sem modelo")</h3>*@
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    @*@foreach (var i in Model.factoryMedias)
+                                    {
+                                    @switch (i.Media.type)
+                                    {
+                                    case "jpg":
+                                    <div class="col-lg-2 text-center">
+                                    <div class="document-list border">
+                                    <a class="btn" href="@Url.Action("..")@i.Media.path" target="_blank">
+                                    <img src="@Url.Action("..")@i.Media.path" alt="@i.Media.name" width="100" height="100">
+                                    <p class="m-0 p-2 bg-success text-white">@i.Media.name .jpg</p>
+                                    </a>
+                                    </div>
+                                    </div>
+                                    break;
+                                    case "jpeg":
+                                    <div class="col-lg-2 text-center">
+                                    <div class="document-list border">
+                                    <a class="btn" href="@Url.Action("..")@i.Media.path" target="_blank">
+                                    <img src="@Url.Action("..")@i.Media.path" alt="@i.Media.name" width="100" height="100">
+                                    <p class="m-0 p-2 bg-success text-white">@i.Media.name .jpeg</p>
+                                    </a>
+                                    </div>
+                                    </div>
+                                    break;
+                                    case "gif":
+                                    <div class="col-lg-2 text-center">
+                                    <div class="document-list border">
+                                    <a class="btn" href="@Url.Action("..")@i.Media.path" target="_blank">
+                                    <img src="@Url.Action("..")@i.Media.path" alt="@i.Media.name" width="100" height="100">
+                                    <p class="m-0 p-2 bg-success text-white">@i.Media.name .gif</p>
+                                    </a>
+                                    </div>
+                                    </div>
+                                    break;
+                                    case "png":
+                                    <div class="col-lg-2 text-center">
+                                    <div class="document-list border">
+                                    <a class="btn" href="@Url.Action("..")@i.Media.path" target="_blank">
+                                    <img src="@Url.Action("..")@i.Media.path" alt="@i.Media.name" width="100" height="100">
+                                    <p class="m-0 p-2 bg-success text-white">@i.Media.name .png</p>
+                                    </a>
+                                    </div>
+                                    </div>
+                                    break;
+                                    }
+                                    }*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr />
+        <div class="tab-pane  show active p-3" id="tree" style="display:none"></div>
+        @*                <div class="tab-pane  show active p-3" id="tree" style="display:none">
+        <div class="row" id="2">
+        <div class="col-md-6">
+        <label>
+
+        <!--Modelo de Fábrica : @@Model.asset.FactoryModel.name-->
+        Modelo de Fábrica: @(Model.asset.FactoryModel != null ? Model.asset.FactoryModel.name:"Sem modelo")
+        <br>
+        Andar de localização : @Model.asset.locationFloor
+        </label>
+        </div>
+        </div>
+        </div>*@
+@*         @if (Model.asset.idAssetParent != null)
+        {
+            <form id="deleteForm" method="post" action="@Url.Action("CreateDatalink", "Trend")">
+                <input type="hidden" name="id" id="idInput" value=@id />
+                <button id="btnCriarDataLink" class="btn btn-primary">Criar DataLink</button>
+            </form>
+        } *@
+    </div>
+</div>
+
+<style>
+    #adicionarDocumentoButton,
+    #adicionarPastaButton {
+        padding: 12px 24px; /* Espaçamento interno */
+        border: none; /* Remover a borda do botão */
+        border-radius: 5px; /* Bordas arredondadas */
+        cursor: pointer; /* Cursor ao passar sobre o botão */
+        font-size: 16px; /* Tamanho da fonte */
+        color: #333; /* Cor do texto do botão */
+        transition: background-color 0.3s, transform 0.2s; /* Transições suaves */
+        outline: none; /* Remover contorno ao focar */
+    }
+
+    #adicionarDocumentoButton {
+        background-color: #F5F5DC; /* Cor de fundo do botão "Adicionar Documento" (bege claro) */
+    }
+
+        #adicionarDocumentoButton:hover {
+            background-color: #DCDCB9; /* Cor de fundo ao passar o mouse sobre o botão "Adicionar Documento" (bege mais escuro) */
+            transform: translateY(-2px); /* Efeito de elevação ao passar o mouse */
+        }
+
+    #adicionarPastaButton {
+        background-color: #F5F5DC; /* Cor de fundo do botão "Adicionar Pasta" (bege claro) */
+        margin-left: 10px; /* Espaçamento à esquerda */
+    }
+
+        #adicionarPastaButton:hover {
+            background-color: #DCDCB9; /* Cor de fundo ao passar o mouse sobre o botão "Adicionar Pasta" (bege mais escuro) */
+            transform: translateY(-2px); /* Efeito de elevação ao passar o mouse */
+        }
+
+</style>
+
+
+
+<!--  SCRIPT DO QR CODE -->
+@* <script type="text/javascript">
+    new QRCode(document.getElementById("qrcode"), "Olá"); //OBS: Passar o LINK
+</script>
+ *@
+
+<!-- SCRIPT DO MAPA -->
+@* <script type="text/javascript">
+    var locations = @Html.Raw(Model.json); //OBS: Mostar somente o atual
+    /**
+     * Elements that make up the popup.
+     */
+    var container = document.getElementById('popup');
+    var content = document.getElementById('popup-content');
+    var closer = document.getElementById('popup-closer');
+
+    /**
+     * Add a click handler to hide the popup.
+     */
+    closer.onclick = function () {
+        overlay.setPosition(undefined);
+        closer.blur();
+        return false;
+    };
+
+
+  /**
+     * Create an overlay to anchor the popup to the map.
+     */
+    var overlay = new ol.Overlay({
+        element: container,
+        autoPan: true,
+        autoPanAnimation: {
+            duration: 250
+        }
+    });
+
+
+    var features = [];
+
+
+    for (const val of locations) {
+        features.push(coloredSvgMarker([val.positionY, val.positionX], val.name, val.color));
+    }
+
+    var vectorSource = new ol.source.Vector({ // VectorSource({
+        features: features
+    });
+
+    var vectorLayer = new ol.layer.Vector({ // VectorLayer({
+        source: vectorSource
+    });
+
+
+    var view = new ol.View({
+        center: ol.proj.fromLonLat([0, 0]),
+        zoom: 2
+    });
+
+
+    var map = new ol.Map({
+        layers: [
+            new ol.layer.Tile({
+                source: new ol.source.OSM(
+                    {
+                        url: '@Url.Action("..").Replace("Wiki/..", "lib/openlayers/maps/{z}/{x}/{y}.png")'
+                    }
+                )
+            }), vectorLayer
+        ],
+        overlays: [overlay],
+        target: 'map',
+        view: view
+    });
+    // make the map's view to zoom and pan enough to display all the points
+    map.getView().fit(vectorSource.getExtent(), map.getSize());
+
+    /**
+     * Add a click handler to the map to render the popup.
+     */
+    map.on('singleclick', function (evt) {
+
+        var name = map.forEachFeatureAtPixel(evt.pixel, function (feature) {
+            return feature.get('name');
+        }
+
+        )
+        if (name) {
+            container.style.display = "block";
+            var coordinate = evt.coordinate;
+            content.innerHTML = name;
+            overlay.setPosition(coordinate);
+        } else {
+            container.style.display = "none";
+        }
+    });
+    map.on('pointermove', function (evt) {
+        map.getTargetElement().style.cursor = map.hasFeatureAtPixel(evt.pixel) ? 'pointer' : '';
+    });
+
+
+    function coloredSvgMarker(lonLat, name, color, circleFill) {
+        if (!color) color = 'red';
+        if (!circleFill) circleFill = 'white';
+        var feature = new ol.Feature({
+            geometry: new ol.geom.Point(ol.proj.fromLonLat(lonLat)),
+            name: name
+        });
+        var svg = '<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="30px" height="30px" viewBox="0 0 30 30" enable-background="new 0 0 30 30" xml:space="preserve">' +
+            '<path fill="' + color + '" d="M22.906,10.438c0,4.367-6.281,14.312-7.906,17.031c-1.719-2.75-7.906-12.665-7.906-17.031S10.634,2.531,15,2.531S22.906,6.071,22.906,10.438z"/>' +
+            '<circle fill="' + circleFill + '" cx="15" cy="10.677" r="3.291"/></svg>';
+
+        feature.setStyle(
+            new ol.style.Style({
+                image: new ol.style.Icon({
+                    anchor: [0.5, 1.0],
+                    anchorXUnits: 'fraction',
+                    anchorYUnits: 'fraction',
+                    src: 'data:image/svg+xml,' + escape(svg),
+                    scale: 1,
+                    imgSize: [30, 30],
+                })
+            })
+        );
+        return feature;
+    }
+
+</script>*@
+
+
+<style>
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .box {
+        position: relative;
+        width: 560px;
+        height: 405px;
+        border: 1px solid black;
+    }
+
+    .resize {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .react-grid-item.react-resizable {
+        position: absolute;
+        border: 1px solid black;
+        border-radius: 5px;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        cursor: move;
+        z-index: 1;
+    }
+
+        .react-grid-item.react-resizable:hover {
+            z-index: 2;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+        }
+
+        .react-grid-item.react-resizable .react-resizable-handle {
+            position: absolute;
+            background-color: blue;
+            bottom: -10px;
+            right: -10px;
+            cursor: se-resize;
+            z-index: 2;
+        }
+
+</style>
+
+<!-- CSS do Mapa -->
+<style>
+    .map {
+        height: 70%;
+        width: 100%;
+    }
+
+    .ol-popup {
+        position: absolute;
+        background-color: white;
+        -webkit-filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.2));
+        filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.2));
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #cccccc;
+        bottom: 12px;
+        left: -50px;
+        min-width: 80px;
+    }
+
+        .ol-popup:after,
+        .ol-popup:before {
+            top: 100%;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .ol-popup:after {
+            border-top-color: white;
+            border-width: 10px;
+            left: 48px;
+            margin-left: -10px;
+        }
+
+        .ol-popup:before {
+            border-top-color: #cccccc;
+            border-width: 11px;
+            left: 48px;
+            margin-left: -11px;
+        }
+
+    .ol-popup-closer {
+        text-decoration: none;
+        position: absolute;
+        top: 2px;
+        right: 8px;
+    }
+
+        .ol-popup-closer:after {
+            content: "x";
+        }
+</style>
+
+
+<!-- CSS do video da wiki -->
+<script type="text/javascript">
+
+    // Video
+    var video = document.querySelectorAll('video')
+
+    video.forEach(play => play.addEventListener('click', () => {
+
+        play.classList.toggle('active');
+
+        if (play.paused) {
+            play.play();
+        } else {
+            play.pause();
+            play.currentTime = 0;
+        }
+
+    }));
+</script>
+
+<!-- Script das abas dinamicas e do dashboard -->
+<script type="text/javascript">
+    // Vars
+    var numberDiv = 2;
+    var myDivArray = ["one", "two", "tree"];
+    var dash = new Array();
+    $(document).ready(function () {
+        //create abas dinamicas
+
+        dynamicTabs();
+    });
+
+    // function dynamicTabs() {
+    //     var tags = @**@Html.Raw(Json.Serialize(Model.listDashboard));
+    //     for (var i = 0; i < tags.length; i++) {
+    //         $("#myTab").first().append("<li class='nav-item'><a class='nav-link dynamic-tab' id='tab-" + tags[i].name + "' data-tab-index='" + i + "' data-toggle='tab' href='#tab" + tags[i].name + "' role='tab' aria-controls='t" + tags[i].name + "' aria-selected='false' onclick=disableExcept('two')>" + "Dashboard" + "</a></li>");
+    //         $("#myTabContent").append("@Html.Raw(ViewBag.MyTabContent)");
+    //         //$("#myTabContent").append('<input type="button" id="Save" value="CriarDataLinkAtivoPai" class="btn btn-primary col-4 float-lg-right">');
+    //         dash.push(tags[i].name);
+    //         numberDiv++;
+    //         myDivArray.push(Model.id);
+    //     }
+    // }
+    function excluirPainel() {
+        var selecao = document.getElementById("selectChart").value;
+        var uid = document.getElementById("uidHidden").value;
+
+        $.ajax({
+            url: '/PanelsGrafanas/Delete',
+            type: 'GET',
+            data: { selectedValue: selecao, uid: uid },
+            success: function (data) {
+                alert("Gráfico excluído com sucesso");
+                location.reload();
+            },
+            error: function () {
+                alert("Erro ao excluir o gráfico.");
+            }
+        });
+    }
+    function editarPainel() {
+        var selecao = document.getElementById("selectChart").value;
+        var uid = document.getElementById("hiddenEdit").value;
+
+        $.ajax({
+            url: '/PanelsGrafanas/Edit',
+            type: 'GET',
+            data: { selectedValue: selecao, uid: uid },
+            success: function (data) {
+                window.location.href = '/PanelsGrafanas/Edit?selectedValue=' + selecao + '&uid=' + uid; // Redireciona para a tela de edição
+            },
+            error: function () {
+                alert("Erro ao editar o gráfico.");
+            }
+        });
+    }
+    function criarPainel() {
+        var uid = document.getElementById("hiddenGraph").value;
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("Create", "PanelsGrafanas")' + '?id=' + uid,
+            success: function () {
+                window.location.replace('/PanelsGrafanas/Create?id=' + uid);
+            },
+            error: function () {
+                alert("Erro ao criar o painel.");
+            }
+        });
+    }
+    // function loadDashboardView() {
+    //     $.ajax({
+    //         type: "GET",
+    //         url: '@**@Url.Action("DashboardViewWiki", "Wiki")',
+    //         data: { "id": @**@Model.asset.id  , "name": dash.toString() }, ////adicionar o Asset.id no lugar do json
+    //         success: function (result, status, xhr) {
+    //             if (result.success == true) {
+    //                 let _grafana = result.message.split("/");
+
+    //                 var _urlDash = result.data.split("*");
+
+    //                 for (var i = 0; i < dash.length; i++) {
+    //                     //alert("dashboard" + dash[i]);
+    //                     //alert(_urlDash[i]);
+    //                     document.getElementById("dashboard" + dash[i]).src = _urlDash[i].toString();
+    //                 }
+    //             }
+    //         },
+    //         error: function (xhr, status, error) {
+    //             console.log(JSON.stringify(xhr));
+    //         }
+    //     }
+    //     );
+    // }
+    // function loadPanelView() {
+        // $.ajax({
+        //     type: "GET",
+        //     url: '@**@Url.Action("PanelViewWiki", "Wiki")',
+        //     data: { "id": @**@Model.asset.id },
+        //     success: function (result, status, xhr) {
+        //         if (result.success) {
+        //             let _grafana = result.message.split("/");
+        //             let _urlPanel = result.data.split("*");
+        //             for (let i = 0; i < panels.length; i++) {
+        //                 document.getElementById("panel" + panels[i]).src = _urlPanel[i].toString();
+        //             }
+        //         }
+        //     },
+        //     error: function (xhr, status, error) {
+        //         console.log(JSON.stringify(xhr));
+        //     }
+        // });
+    // }
+    function disableExcept(divId) {
+        for (let i = 0; i < myDivArray.length; i++) {
+            if (myDivArray[i] === divId || myDivArray[i].startsWith('tab')) {
+                $('#' + myDivArray[i]).show();
+            } else {
+                $('#' + myDivArray[i]).hide();
+            }
+        }
+    }
+    function showWikiDiv() {
+        document.getElementById('one').style.display = 'none';
+        document.getElementById('wikiDivToShow').style.display = 'block';
+    }
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        // Obtenha o ID da URL
+        var url = window.location.href;
+        var parts = url.split('/');
+        var id = parts[parts.length - 1];
+
+        // Atribua a ação ao botão com o ID
+        $("#adicionarDocumentoButton").on('click', function () {
+            location.href = '@Url.Action("Create", "Media")/' + id;
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        // Obtenha o ID da URL
+        var url = window.location.href;
+        var parts = url.split('/');
+        var id = parts[parts.length - 1];
+
+        // Atribua a ação ao botão com o ID
+        $("#adicionarPastaButton").on('click', function () {
+            location.href = '@Url.Action("Create", "AssetDocuments")/' + id;
+        });
+    });
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var radioButtons = document.querySelectorAll('input[name="SelectedDocumentOption"]');
+
+        radioButtons.forEach(function (radioButton) {
+            radioButton.addEventListener('change', function () {
+                var selectedValue = this.value;
+                // Agora você pode usar o valor selecionado como desejar
+                console.log('Valor selecionado:', selectedValue);
+                // Adicione aqui o código para alterar o estado da outra div
+            });
+        });
+    });
+</script>
+
+<script>
+    // Aguarde o carregamento completo do documento
+    document.addEventListener('DOMContentLoaded', function () {
+        // Selecione todos os rádios com base no nome (assumindo que todos fazem parte do mesmo grupo)
+        var radioButtons = document.querySelectorAll('input[name="SelectedDocumentOption"]');
+
+        // Adicione um ouvinte de evento de mudança a cada botão de rádio
+        radioButtons.forEach(function (radioButton) {
+            radioButton.addEventListener('change', function () {
+                // Verifique se o rádio selecionado tem o valor 'folder'
+                if (this.value === 'documents') {
+                    // Se sim, mostre a div 'one'
+                    document.getElementById('myTabContent').style.display = 'block';
+                } else {
+                    // Se não, esconda a div 'one'
+                    document.getElementById('myTabContent').style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+    // Função para alterar o estilo da div "myTabContent"
+    function toggleMyTabContentDisplay() {
+        var myTabContent = document.getElementById('myTabContent');
+        if (myTabContent.style.display === 'block') {
+            myTabContent.style.display = 'none';
+        } else {
+            myTabContent.style.display = 'block';
+        }
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
