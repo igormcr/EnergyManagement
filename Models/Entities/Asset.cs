@@ -11,8 +11,11 @@ namespace TsaEnergy.Models.Entities
     public class Asset : TSADigital.Models.Entities._Base.Entity
     {
         [Key]
-        [DisplayName("Nível do Ativo")]
+        [DisplayName("Id do Ativo")]
         public int idAsset { get; set; }
+
+        [DisplayName("Id do Pai do Ativo")]
+        public int ?idAssetParent { get; set; }
 
         [DisplayName("Nome do Ativo")]
         [Required(ErrorMessage = "Campo obrigatório")]

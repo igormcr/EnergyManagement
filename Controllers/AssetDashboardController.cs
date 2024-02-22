@@ -20,12 +20,15 @@ namespace TsaEnergy.Controllers
         }
 
         // GET: AssetDashboard
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? id)
         {
+            //await Details(id);
+
             return View(await _context.Asset.ToListAsync());
         }
 
         // GET: AssetDashboard/Details/5
+        [HttpGet("/ControllerName/Details/{id}")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)

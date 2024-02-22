@@ -7,6 +7,22 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TsaEnergy.styles.css" asp-append-version="true" />
+    <link href="~/css/nav-tab.css" rel="stylesheet">
+<script src="~/lib/openlayers/OpenLayers.js"></script>
+<link href="~/lib/openlayers/ol.css" rel="stylesheet" />
+<script src="~/lib/openlayers/ol.js"></script>
+<script src="~/js/qrcode.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!--Redimensionamento do Dashboard-->
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/jquery-ui.min.js"></script>
+<link href="~/css/jquery-ui.css" rel="stylesheet" />
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
 </head>
 <body>
     <header>
@@ -76,8 +92,8 @@
                             </a>
                         </li>
                             <li>
-                                <a class="nav-link collapsed" asp-controller="AssetDashboard" asp-action="Index" data-bs-target="#pagesCollapseAssets" aria-expanded="false" aria-controls="pagesCollapseError">
-                                    Futuramente nome do ativo
+                                <a class="nav-link collapsedAsset" asp-controller="AssetDashboard" asp-action="Index" data-bs-target="#pagesCollapseAssets" aria-expanded="false" aria-controls="pagesCollapseError">
+                                    Datacenter
                                     <div class="sb-sidenav-collapse-arrow"></div>
                                 </a>
                             </li>
@@ -131,40 +147,48 @@
         </div>
     </footer> *@
     <script>
-        $(document).ready(function () {
-            $('.nav-link-collapse').on('click', function () {
-                $('.nav-link-collapse').not(this).removeClass('nav-link-show');
-                $(this).toggleClass('nav-link-show');
-            });
-        });
-        // var hasRootLoaded = false;
-        // function loadRoot() {
-        //     if (!hasRootLoaded) {
-        //         if ($("#collapseLayouts div").length <= 1) {
-        //             $.ajax({
-        //                 type: 'GET',
-        //                 url: '@Url.Action("Index", "Assets")',
-        //                 beforeSend: function (xhr) {
-        //                     openLoading2();
-        //                 },
-        //                 success: function (data) {
-        //                     // $("#ulRoot").append(data);
-        //                     $('#collapseLayouts').append(data);
-        //                     // alert($('#collapseLayouts').html);
-        //                     closeLoading2();
-        //                 },
-        //                 complete: function () {
-        //                     hasRootLoaded = true;
-        //                 }
-        //             });
-        //         }
-        //     }
-        // }
+        // $(document).ready(function () {
+        //     $('.nav-link-collapse').on('click', function () {
+        //         $('.nav-link-collapse').not(this).removeClass('nav-link-show');
+        //         $(this).toggleClass('nav-link-show');
+        //     });
+        // });
+        var hasRootLoaded = false;
+        function isJQueryLoaded() {
+    return (typeof $ !== 'undefined' && typeof jQuery !== 'undefined');
+        }
+        if (isJQueryLoaded()) {
+            // jQuery is loaded, execute code that depends on it
+            loadRoot(); // Assuming loadRoot() is a function that depends on jQuery
+        } else {
+            // jQuery is not loaded
+            console.log('jQuery is not loaded.');
+        }
+        function loadRoot() {
+            if (!hasRootLoaded) {
+                if ($("#collapseLayouts div").length <= 1) {
+                    $.ajax({
+                        type: 'GET',
+                        url: '@Url.Action("GetRoot", "Assets")',
+                        beforeSend: function (xhr) {
+                            // openLoading2();
+                        },
+                        success: function (data) {
+                            console.log()
+                            // $("#ulRoot").append(data);
+                                // $('#nav-link collapsed').append(data);
+                                   $('.nav-link.collapsedAsset').append(data);
+                            // alert($('#collapseLayouts').html);
+                            // closeLoading2();
+                        },
+                        complete: function () {
+                            hasRootLoaded = true;
+                        }
+                    });
+                }
+            }
+        }
     </script>
-    <script src="~/lib/jquery/jquery.min.js"></script>
-    <script src="~/lib/jquery/dist/jquery.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

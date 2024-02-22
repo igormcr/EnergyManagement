@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -154,5 +156,58 @@ namespace TsaEnergy.Controllers
         {
             return _context.Asset.Any(e => e.idAsset == id);
         }
+        [HttpGet("GetRoot")]
+        public async Task<IActionResult> GetRoot()
+        {
+            string retorno = string.Empty;
+            try
+            {
+                var assets = await _context.Asset.ToListAsync();
+                retorno = StructureUL(assets).ToString();
+            }
+            catch (Exception ex)
+            {
+                retorno = ex.Message;
+            }
+            return Ok(retorno);
+        }
+        public bool AsParent(int assetId)
+        {
+            bool retorno = false;
+            var assets = _context.Asset.Where(a => a.idAsset == assetId).ToList();
+            if (assets.Count > 0)
+            {
+                retorno = true;
+            }
+            return retorno;
+        }
+        public HtmlString StructureUL(List<Asset> assets)
+        {
+            StringBuilder htmlBuilder = new StringBuilder();
+
+            foreach (var asset in assets)
+            {
+                string newUl = "ul" + asset.idAsset;
+                if (AsParent(asset.idAsset)) // Assuming AsParent is a method that returns a boolean
+                {
+                    htmlBuilder.Append("<span style=\"display:inline-flex;\">");
+                    htmlBuilder.Append($"<a data-bs-target=\"#pagesCollapseAssets\" aria-expanded=\"false\" aria-controls=\"pagesCollapseError\" href=\"{Url.Action("Details", "AssetDashboard", new { id = asset.idAsset })}\">{asset.name}</a> |");
+                    htmlBuilder.Append("<div class=\"sb-nav-link-icon\"></div>");
+                    htmlBuilder.Append("<div onclick=\"loadLi2(" + asset.idAsset + ",'#" + newUl + "');\" class=\"sb-sidenav-collapse-arrow\">");
+                    htmlBuilder.Append("<i class=\"fas fa-angle-down\"></i>");
+                    htmlBuilder.Append("</div></a></span>");
+                    htmlBuilder.Append("<div class=\"collapse\" id=\"collapseLayouts" + asset.idAsset + "\" aria-labelledby=\"headingOne\">");
+                    htmlBuilder.Append("<nav class=\"sb-sidenav-menu-nested nav\" id=\"" + newUl + "\"></nav></div>");
+                }
+                else
+                {
+                    htmlBuilder.Append($"<a asp-controller=\"AssetDashboard\" asp-action=\"Details\" asp-route-id=\"{asset.idAsset}\">{asset.name}</a> |");
+                }
+                htmlBuilder.Append("<br/>");
+            }
+
+            return new HtmlString(htmlBuilder.ToString());
+        }
     }
 }
+

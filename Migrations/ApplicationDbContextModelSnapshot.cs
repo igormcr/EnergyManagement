@@ -243,6 +243,9 @@ namespace TsaEnergy.Migrations
                     b.Property<DateTime>("createdDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("idAssetParent")
+                        .HasColumnType("int");
+
                     b.Property<string>("modifiedBy")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -260,7 +263,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("idAsset");
 
-                    b.ToTable("Asset");
+                    b.ToTable("Asset", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
