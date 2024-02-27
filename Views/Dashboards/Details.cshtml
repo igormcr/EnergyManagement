@@ -1,0 +1,50 @@
+﻿@model TsaEnergy.Models.Entities.Dashboard
+
+@{
+    ViewData["Title"] = "Dashboards - Detalhar";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+
+<h1>Detalhes</h1>
+
+<p>Vínculo entre Asset e Painel</p>
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-table me-1"></i>
+        Detalhes do Vínculo entre Asset e Painel
+    </div>
+    <div class="card-body">
+        <table id="datatablesSimple">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.grafanaCode)
+                    </th> 
+                    <th>
+                        @Html.DisplayNameFor(model => model.nameAsset)
+                    </th>
+                </tr>
+            </thead>
+            <tfoot>
+
+
+
+            </tfoot>
+            <tbody>
+                <tr>
+                    <td>
+                        @Html.DisplayFor(model => model.name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => model.grafanaCode)
+                    </td>                    
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@Model.id">Editar</a> |                        
+                        <a asp-action="Index">Voltar para Lista</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

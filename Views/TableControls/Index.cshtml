@@ -1,0 +1,61 @@
+﻿@model IEnumerable<TsaEnergy.Models.Entities.TableControl>
+
+@{
+    ViewData["Title"] = "Index";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<h1>Tabela</h1>
+
+<p>
+    <a asp-action="Create">Criar novo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NameTable)
+            </th>
+@*            <th>
+                @Html.DisplayNameFor(model => model.NameColumnsX)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NameColumnsY)
+            </th>*@
+            @*<th>
+                @Html.DisplayNameFor(model => model.tagName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.typeGraph)
+            </th>*@
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NameTable)
+            </td>
+@*            <td>
+                @Html.DisplayFor(modelItem => item.NameColumnsX)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NameColumnsY)
+            </td>*@
+            @*<td>
+                @Html.DisplayFor(modelItem => item.tagName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.typeGraph)
+            </td>*@
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.id">Detalhes</a> |
+                <a asp-action="Delete" asp-route-id="@item.id">Excluir</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

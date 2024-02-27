@@ -1,0 +1,52 @@
+﻿@model IEnumerable<TsaEnergy.Models.Entities.Dashboard>
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<h1>Vínculo entre Equipamento e Dashboard</h1>
+
+<p>
+    <a asp-action="Create">Criar</a>
+</p>
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-table me-1"></i>
+        Vínculo entre Asset e Painel
+    </div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.grafanaCode)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.nameAsset)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tfoot></tfoot>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.grafanaCode)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.nameAsset)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.id">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.id">Detalhes</a> |
+                        <a asp-action="Delete" asp-route-id="@item.id">Excluir</a>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

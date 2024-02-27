@@ -5,10 +5,13 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace TSADigital.Models.Entities._Base
+namespace TsaEnergy.Models.Entities._Base
 {
     public class Entity
     {
+        [Key]
+        public int id { get; set; }
+
         [DisplayName("Criado por")]
         [ScaffoldColumn(false)]
         public string createdBy { get; set; }

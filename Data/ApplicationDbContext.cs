@@ -2,10 +2,9 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using NuGet.ContentModel;
 using TsaEnergy.Models.Entities;
 using TsaEnergy.Models;
-using Asset = TsaEnergy.Models.Entities.Asset;
+using Grafana.Models;
 
 namespace TsaEnergy.Data
 {
@@ -16,6 +15,17 @@ namespace TsaEnergy.Data
         {
         }
         public DbSet<Asset> Asset { get; set; }
+        public DbSet<Grafanas> Grafana { get; set; }
+        public DbSet<PanelsGrafana> PanelsGrafana { get; set; }
+        public DbSet<DataSourceItemModel> DataSourceItemModel { get; set; }
+        public DbSet<SystemParameters> SystemParameters { get; set; }
+        public DbSet<OpcDa> OpcDa { get; set; }
+        public DbSet<OpcDaItem> opcDaItem { get; set; }
+        public DbSet<SqlDataSource> SqlDataSource { get; set; }
+        public DbSet<DataSourceAndItem> DataSourceAndItem { get; set; }
+        public DbSet<TableControl> TableControls { get; set; }
+        public DbSet<Models.Entities.Dashboard> Dashboards { get; set; }
+        //public DbSet<Dashboard> Dashboards { get; set; }
         // DbSet properties for your application entities can be added here if needed
 
         //protected override void OnModelCreating(ModelBuilder modelBuilder)

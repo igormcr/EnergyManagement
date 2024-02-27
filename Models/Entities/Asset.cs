@@ -8,9 +8,9 @@ using System.Linq;
 using System.Threading.Tasks;
 namespace TsaEnergy.Models.Entities
 {
-    public class Asset : TSADigital.Models.Entities._Base.Entity
+    public class Asset : _Base.Entity
     {
-        [Key]
+        //[Key]
         [DisplayName("Id do Ativo")]
         public int idAsset { get; set; }
 

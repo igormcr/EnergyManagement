@@ -1,0 +1,65 @@
+﻿@model TsaEnergy.Models.Entities.TableControl
+
+@{
+    ViewData["Title"] = "Edit";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<link href="~/css/font-awesome.min.css" rel="stylesheet">
+<style>
+    select {
+        font-family: fontAwesome
+    }
+</style>
+
+<h1>Editar</h1>
+
+<h4>Tabela</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="NameTable" class="control-label"></label>
+                <input asp-for="NameTable" class="form-control" />
+                <span asp-validation-for="NameTable" class="text-danger"></span>
+            </div>
+@*            <div class="form-group">
+                <label asp-for="NameColumnsX" class="control-label"></label>
+                <input asp-for="NameColumnsX" class="form-control" />
+                <span asp-validation-for="NameColumnsX" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NameColumnsY" class="control-label"></label>
+                <input asp-for="NameColumnsY" class="form-control" />
+                <span asp-validation-for="NameColumnsY" class="text-danger"></span>
+            </div>*@
+              @*<div class="form-group">
+                <label asp-for="tagName" class="control-label"></label>
+                <input asp-for="tagName" class="form-control" />
+                <span asp-validation-for="tagName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="typeGraph" class="control-label"></label>
+                <select class="form-control form-select" id="typeid" asp-for="typeGraph">
+                    <option value="graph">&#xf1fe; Grafico</option>
+                    <option value="table">&#xf0ce; Tabela</option>
+                    <option value="piechart">&#xf200; Pizza</option>
+                    <option value="histogram">&#xf04c; Histograma</option>
+                    <option value="timeseries">&#xf080; TimeSeries</option>
+                </select>
+                <span asp-validation-for="typeGraph" class="text-danger"></span>
+            </div>*@
+            <input type="hidden" asp-for="id" />
+            <div class="form-group">
+                <input type="submit" value="Salvar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Voltar para lista</a>
+</div>

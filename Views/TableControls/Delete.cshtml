@@ -1,0 +1,53 @@
+﻿@model TsaEnergy.Models.Entities.TableControl
+
+@{
+    ViewData["Title"] = "Delete";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<h1>Exclusão</h1>
+
+<h3>Tem certeza que deseja excluir?</h3>
+<div>
+    <h4>Tabela</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NameTable)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NameTable)
+        </dd>
+@*        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NameColumnsX)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NameColumnsX)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NameColumnsY)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NameColumnsY)
+        </dd>*@
+         @*<dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.tagName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.tagName)
+        </dd>
+         <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.typeGraph)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.typeGraph)
+        </dd>*@
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="id" />
+        <input type="submit" value="Excluir" class="btn btn-danger" /> |
+        <a asp-action="Index">Voltar para lista</a>
+    </form>
+</div>
