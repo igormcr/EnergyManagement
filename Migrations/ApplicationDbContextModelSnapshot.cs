@@ -266,7 +266,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Asset");
+                    b.ToTable("Asset", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.Dashboard", b =>
@@ -308,7 +308,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Dashboards");
+                    b.ToTable("Dashboards", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.DataSourceAndItem", b =>
@@ -347,7 +347,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("DataSourceAndItem");
+                    b.ToTable("DataSourceAndItem", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.DataSourceItemModel", b =>
@@ -525,7 +525,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasIndex("DataSourceid");
 
-                    b.ToTable("DataSourceItemModel");
+                    b.ToTable("DataSourceItemModel", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.DataSourceModel", b =>
@@ -854,7 +854,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasIndex("DataSourceModelid");
 
-                    b.ToTable("DataSourceModel");
+                    b.ToTable("DataSourceModel", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.Grafanas", b =>
@@ -919,7 +919,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Grafana");
+                    b.ToTable("Grafana", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.OpcDa", b =>
@@ -962,7 +962,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("OpcDa");
+                    b.ToTable("OpcDa", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.OpcDaItem", b =>
@@ -1023,7 +1023,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("opcDaItem");
+                    b.ToTable("opcDaItem", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.PanelsGrafana", b =>
@@ -1104,7 +1104,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasIndex("GrafanaId");
 
-                    b.ToTable("PanelsGrafana");
+                    b.ToTable("PanelsGrafana", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.SqlDataSource", b =>
@@ -1155,7 +1155,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("SqlDataSource");
+                    b.ToTable("SqlDataSource", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.SystemParameters", b =>
@@ -1197,7 +1197,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("SystemParameters");
+                    b.ToTable("SystemParameters", (string)null);
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.TableControl", b =>
@@ -1244,7 +1244,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("TableControls");
+                    b.ToTable("TableControls", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1330,7 +1330,7 @@ namespace TsaEnergy.Migrations
                         .WithMany("panels")
                         .HasForeignKey("GrafanaId");
 
-                    b.OwnsOne("TsaEnergy.Models.Entities.GridPos", "gridPos", b1 =>
+                    b.OwnsOne("TsaEnergy.Models.Entities.PanelsGrafana.gridPos#TsaEnergy.Models.Entities.GridPos", "gridPos", b1 =>
                         {
                             b1.Property<int>("PanelsGrafanaid")
                                 .HasColumnType("int");
@@ -1349,7 +1349,7 @@ namespace TsaEnergy.Migrations
 
                             b1.HasKey("PanelsGrafanaid");
 
-                            b1.ToTable("PanelsGrafana");
+                            b1.ToTable("PanelsGrafana", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("PanelsGrafanaid");

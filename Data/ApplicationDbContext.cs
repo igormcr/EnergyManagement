@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using TsaEnergy.Models.Entities;
 using TsaEnergy.Models;
 using Grafana.Models;
+using TsaEnergy.Models.Entities._Base;
 
 namespace TsaEnergy.Data
 {
@@ -25,8 +26,10 @@ namespace TsaEnergy.Data
         public DbSet<DataSourceAndItem> DataSourceAndItem { get; set; }
         public DbSet<TableControl> TableControls { get; set; }
         public DbSet<Models.Entities.Dashboard> Dashboards { get; set; }
-        //public DbSet<Dashboard> Dashboards { get; set; }
-        // DbSet properties for your application entities can be added here if needed
+        public DbSet<Models.Entities.DataSourceModel> DatasourceModel { get; set; }
+        //    protected override void OnModelCreating(ModelBuilder modelBuilder)
+        //    {
+        //        base.OnModelCreating(modelBuilder); // Call the base implementation if necessary
 
         //protected override void OnModelCreating(ModelBuilder modelBuilder)
         //{
@@ -36,10 +39,8 @@ namespace TsaEnergy.Data
 
         //}
 
-    }
-
-    // You can keep the UserController class unchanged
-    public class UserController : Controller
+        // You can keep the UserController class unchanged
+        public class UserController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationDbContext _context;
