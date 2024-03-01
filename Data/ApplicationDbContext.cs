@@ -41,35 +41,36 @@ namespace TsaEnergy.Data
 
         // You can keep the UserController class unchanged
         public class UserController : Controller
-    {
-        private readonly UserManager<ApplicationUser> _userManager;
-        private readonly ApplicationDbContext _context;
-
-        public UserController(UserManager<ApplicationUser> userManager, ApplicationDbContext context)
         {
-            _userManager = userManager;
-            _context = context;
-        }
+            private readonly UserManager<ApplicationUser> _userManager;
+            private readonly ApplicationDbContext _context;
 
-        // Example action for user registration
-        public async Task<IActionResult> Register(string email, string password)
-        {
-            var user = new ApplicationUser { UserName = email, Email = email };
-            var result = await _userManager.CreateAsync(user, password);
-
-            if (result.Succeeded)
+            public UserController(UserManager<ApplicationUser> userManager, ApplicationDbContext context)
             {
-                // User successfully registered
-                return RedirectToAction("Index", "Home");
+                _userManager = userManager;
+                _context = context;
             }
-            else
+
+            // Example action for user registration
+            public async Task<IActionResult> Register(string email, string password)
             {
-                // Registration failed, handle errors
-                foreach (var error in result.Errors)
+                var user = new ApplicationUser { UserName = email, Email = email };
+                var result = await _userManager.CreateAsync(user, password);
+
+                if (result.Succeeded)
                 {
-                    ModelState.AddModelError("", error.Description);
+                    // User successfully registered
+                    return RedirectToAction("Index", "Home");
                 }
-                return View(); // Return to registration view with errors
+                else
+                {
+                    // Registration failed, handle errors
+                    foreach (var error in result.Errors)
+                    {
+                        ModelState.AddModelError("", error.Description);
+                    }
+                    return View(); // Return to registration view with errors
+                }
             }
         }
     }
