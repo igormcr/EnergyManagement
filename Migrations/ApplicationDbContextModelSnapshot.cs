@@ -17,7 +17,7 @@ namespace TsaEnergy.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.1")
+                .HasAnnotation("ProductVersion", "8.0.2")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -266,7 +266,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Asset", (string)null);
+                    b.ToTable("Asset");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.Dashboard", b =>
@@ -308,7 +308,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Dashboards", (string)null);
+                    b.ToTable("Dashboards");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.DataSourceAndItem", b =>
@@ -347,7 +347,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("DataSourceAndItem", (string)null);
+                    b.ToTable("DataSourceAndItem");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.DataSourceItemModel", b =>
@@ -525,7 +525,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasIndex("DataSourceid");
 
-                    b.ToTable("DataSourceItemModel", (string)null);
+                    b.ToTable("DataSourceItemModel");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.DataSourceModel", b =>
@@ -535,10 +535,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
-
-                    b.Property<string>("Address")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("DataSourceItemModelid")
                         .HasColumnType("int");
@@ -550,77 +546,11 @@ namespace TsaEnergy.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Port")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("TableName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("VariableName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("abClxEnableDataItem")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("abClxIpEndPoint")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("abClxName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("abClxProcessorSlot")
-                        .HasColumnType("int");
-
-                    b.Property<string>("allenBradleyClxItem")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("allenBradleyClxName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("allenBradleyPlc5Item")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("allenBradleyPlc5Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("allenBradleySlcItem")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("allenBradleySlcName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("cipEnableDataItem")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("cipIpEndPoint")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("cipItemDimension")
-                        .HasColumnType("int");
-
-                    b.Property<string>("cipItemTag")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("cipItemType")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("cipName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -659,54 +589,6 @@ namespace TsaEnergy.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("laserScanner")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusDriverConnectionDataItem")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusEnableDataItem")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusIpEndPoint")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusPort")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusReadHoldingRegister")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusRegister")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusScanRate")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusTcpMaster")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusTcpSlave")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("modbusWriteHoldingRegister")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("modifiedBy")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -714,39 +596,7 @@ namespace TsaEnergy.Migrations
                     b.Property<DateTime?>("modifiedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("mqttBroker")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("mqttConnection")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("mqttPublisher")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("mqttSubscriber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("navtechRadar")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("navtechRadar2D")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("oem6Gps")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("oem6Simulator")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -779,28 +629,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("questTableName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("radarConfiguration")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("readTimeMS")
-                        .HasColumnType("int");
-
-                    b.Property<int>("reconnectionAttempts")
-                        .HasColumnType("int");
-
-                    b.Property<string>("siemensDecodedBytes")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("siemensPlc")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("siemensSingleVariable")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -844,17 +672,13 @@ namespace TsaEnergy.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("vmsController")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("id");
 
                     b.HasIndex("DataSourceItemModelid");
 
                     b.HasIndex("DataSourceModelid");
 
-                    b.ToTable("DataSourceModel", (string)null);
+                    b.ToTable("DatasourceModel");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.Grafanas", b =>
@@ -919,7 +743,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Grafana", (string)null);
+                    b.ToTable("Grafana");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.OpcDa", b =>
@@ -962,7 +786,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("OpcDa", (string)null);
+                    b.ToTable("OpcDa");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.OpcDaItem", b =>
@@ -1023,7 +847,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("opcDaItem", (string)null);
+                    b.ToTable("opcDaItem");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.PanelsGrafana", b =>
@@ -1104,7 +928,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasIndex("GrafanaId");
 
-                    b.ToTable("PanelsGrafana", (string)null);
+                    b.ToTable("PanelsGrafana");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.SqlDataSource", b =>
@@ -1155,7 +979,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("SqlDataSource", (string)null);
+                    b.ToTable("SqlDataSource");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.SystemParameters", b =>
@@ -1197,7 +1021,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("SystemParameters", (string)null);
+                    b.ToTable("SystemParameters");
                 });
 
             modelBuilder.Entity("TsaEnergy.Models.Entities.TableControl", b =>
@@ -1244,7 +1068,7 @@ namespace TsaEnergy.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("TableControls", (string)null);
+                    b.ToTable("TableControls");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1330,7 +1154,7 @@ namespace TsaEnergy.Migrations
                         .WithMany("panels")
                         .HasForeignKey("GrafanaId");
 
-                    b.OwnsOne("TsaEnergy.Models.Entities.PanelsGrafana.gridPos#TsaEnergy.Models.Entities.GridPos", "gridPos", b1 =>
+                    b.OwnsOne("TsaEnergy.Models.Entities.GridPos", "gridPos", b1 =>
                         {
                             b1.Property<int>("PanelsGrafanaid")
                                 .HasColumnType("int");
@@ -1349,7 +1173,7 @@ namespace TsaEnergy.Migrations
 
                             b1.HasKey("PanelsGrafanaid");
 
-                            b1.ToTable("PanelsGrafana", (string)null);
+                            b1.ToTable("PanelsGrafana");
 
                             b1.WithOwner()
                                 .HasForeignKey("PanelsGrafanaid");

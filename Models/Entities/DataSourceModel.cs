@@ -42,9 +42,64 @@ namespace TsaEnergy.Models.Entities
 
         [DisplayName("Prog Id")]
         public string opcDaProgId { get; set; }
-    
+        [DisplayName("Nome do Data Source")]
+        public string sqlDataSource { get; set; }
+        [DisplayName("Endpoint")]
+        public string sqlEndPoint { get; set; }
+        [DisplayName("Data Item")]
+        public string sqlDataItem { get; set; }
+        [DisplayName("Usuario")]
+        public string sqlUser { get; set; }
+        [DisplayName("Senha")]
+        public string sqlPw { get; set; }
+        [DisplayName("Autentication")]
+        public string sqlAutentication { get; set; }    
 
-        
+        [DisplayName("Server Ip")]
+        public string questServerIp { get; set; }
+
+        [DisplayName("Nome da Tabela")]
+        public string questTableName { get; set; }
+
+        [DisplayName("Usuário")]
+        public string questDbUser { get; set; }
+
+        [DisplayName("Senha")]
+        public string questDbPass { get; set; }
+
+        [DisplayName("Server Ip")]
+        public string sqlServerIp { get; set; }
+
+        [DisplayName("Nome da Tabela")]
+        public string sqlTableName { get; set; }
+
+        [DisplayName("Usuário")]
+        public string sqlDbUser { get; set; }
+
+        [DisplayName("Senha")]
+        public string sqlDbPass { get; set; }
+        [DisplayName("Nome da Variável (SysVar)")]
+        public string VariableName { get; set; }
+
+        [DisplayName("Expressao SysVar")]
+        public string ExpressionString { get; set; }
+
+        [DisplayName("Tabela SysVar")]
+        public string TableName { get; set; }
+
+        public string name { get; set; }
+
+        public string ipEndpointName { get; set; }
+
+        public string commandInCSV { get; set; }
+
+
+        [NotMapped]
+        public string QuerySysVar { get; set; }
+
+        public List<string> QuestDBName;
+        public List<string> QuestDBReturnValue;
+        public List<string> QuestDBDatetime;
         #endregion
 
     }
