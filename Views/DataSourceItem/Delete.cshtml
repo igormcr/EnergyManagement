@@ -1,0 +1,85 @@
+﻿@model TsaEnergy.Models.Entities.DataSourceItemModel
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Excluir</h1>
+
+<h3>Tem certeza que deseja excluir?</h3>
+<div>
+    <h4>Item</h4>
+    <hr />
+    @*POSSÍVEL ALTERAÇÃO POR CAUSA DO CIP*@
+    @if (Model.opcDaName != null)
+    {
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.opcDaName)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.opcDaName)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.opcDaProgId)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.opcDaProgId)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.opcDaItemId)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.opcDaItemId)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.opcDaSampleThreshold)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.opcDaSampleThreshold)
+            </dd>
+        </dl>
+        <form asp-action="Delete" asp-route-type="OpcDa">
+            <input type="hidden" asp-for="id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Voltar para a Lista</a>
+        </form>
+    }
+
+    @*Área do Cip*@
+    @if (Model.cipItemTag != null)
+    {
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.cipServerName)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.cipServerName)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.cipItemDataItem)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.cipItemDataItem)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.cipItemDimension)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.cipItemDimension)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.tableName)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.tableName)
+            </dd>
+        </dl>
+        <form asp-action="Delete" asp-route-type="Cip">
+            <input type="hidden" asp-for="id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Voltar para a Lista</a>
+    </form>
+    }
+</div>

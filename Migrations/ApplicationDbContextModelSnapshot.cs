@@ -250,7 +250,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -292,7 +291,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -339,7 +337,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -476,7 +473,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -590,7 +586,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -709,7 +704,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -762,7 +756,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -805,7 +798,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -902,7 +894,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -947,7 +938,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -1008,7 +998,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")
@@ -1052,7 +1041,6 @@ namespace TsaEnergy.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("modifiedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("modifiedDate")

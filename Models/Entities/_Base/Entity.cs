@@ -18,7 +18,7 @@ namespace TsaEnergy.Models.Entities._Base
 
         [DisplayName("Modificado por")]
         [ScaffoldColumn(false)]
-        public string modifiedBy { get; set; }
+        public string? modifiedBy { get; set; }
 
         [DisplayName("Data de Criação")]
         [ScaffoldColumn(false)]

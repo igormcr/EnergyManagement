@@ -1,0 +1,464 @@
+﻿@model IEnumerable<TsaEnergy.Models.Entities.DataSourceItemModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Dados</h1>
+
+<label>Selecione a Fonte de Dados</label>
+<br />
+<select id="dataType">
+    <option value="">-- Por favor selecione a opção --</option>
+    <option value="opcDa">opcDa</option>    
+    <option value="Cip">Cip</option>
+    <option value="Modbus">Modbus</option>
+    @*<option value="SQLDataSource">SQLDataSource</option>*@
+    <option value="AllenBradleyClx">AllenBradleyClx</option>
+   @*  <option value="AllenBradleyPlc">AllenBradleyPlc</option>
+    <option value="AllenBradleySlc">AllenBradleySlc</option>
+    <option value="ModbusSlave">ModbusSlave</option>
+    <option value="ModbusMaster">ModbusMaster</option>
+    <option value="MQTT">MQTT</option>
+    <option value="Navtech">Navtech</option>
+    <option value="oem6">oem6</option>
+    <option value="Siemens">Siemens</option>
+    <option value="TripleIn">TripleIn</option>
+    <option value="QuestDb">QuestDb</option>
+    <option value="SQLServer">SQLServer</option> *@
+</select>
+<p>
+    <a asp-action="Create">Criação</a>
+
+<table class="table" id="opcDa" display ="none">
+        <th>
+            @Html.DisplayNameFor(model => model.isConnected)
+        </th>
+    <th>
+        @Html.DisplayNameFor(model => model.opcDaName)
+    </th>
+    <th>
+        @Html.DisplayNameFor(model => model.opcDaProgId)
+    </th>
+    <th>
+        @Html.DisplayNameFor(model => model.opcDaItemId)
+    </th>
+        <th>
+            @Html.DisplayNameFor(model => model.opcDaSampleThreshold)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.opcDaSampleValueThreshold)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.opcDaConversionRate)
+        </th>
+    @foreach (var item in Model)
+    {
+            if (item != null && item.opcDaItemId != null && item.opcDaItemId != "")
+        {
+            <tr>
+                    <td>
+                        @Html.CheckBoxFor(model => item.isConnected, new { disabled = "disabled" })
+                    </td>
+                <td>
+                        @Html.DisplayFor(Model=> item.opcDaName)
+                </td>
+                <td>
+                        @Html.DisplayFor(Model=> item.opcDaProgId)
+                </td>
+                <td>
+                        @Html.DisplayFor(Model=> item.opcDaItemId)
+                </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.opcDaSampleThreshold)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.opcDaSampleValueThreshold)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.opcDaConversionRate)
+                    </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.id">Detalhes</a> |
+                        <a asp-action="Delete" asp-route-id="@item.id">Excluir</a> |
+                </td>
+            </tr>
+        }
+    }
+</table>
+    <table class="table" id="Cip" style="display: none">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.isConnected)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cipServerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cipItemTag)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cipItemType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cipItemDataItem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cipItemDimension)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.tableName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.triggerTimeInMilliseconds)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.triggerVarianceInPercentage)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cipConversionRate)
+            </th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            if(item.cipItemDataItem != null)
+            {
+                <tr>
+                    <td>
+                    @Html.CheckBoxFor(model => item.isConnected, new { disabled = "disabled" })
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.cipServerName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.cipItemTag)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.cipItemType)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.cipItemDataItem)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.cipItemDimension)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.tableName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.triggerTimeInMilliseconds)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.triggerVarianceInPercentage)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model=> item.cipConversionRate)
+                    </td>
+                    <td>
+                      <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="Cip">Excluir</a>
+                    </td>        
+            </tr>
+        }
+        }
+    </table>
+    <table class="table" id="Abclx" style="display: none">
+        <th>
+            @Html.DisplayNameFor(model => model.isConnected)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.abClxServerName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.abClxTag)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.abClxLength)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.abClxIsReadOnly)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AbclxEU)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.abClxDataItem)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AbclxConversionType)
+        </th>
+        @foreach (var item in Model)
+        {
+            if (item.abClxServerName != null)
+            {
+                <tr>
+                    <td>
+                        @Html.CheckBoxFor(model => item.isConnected, new { disabled = "disabled" })
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.abClxServerName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.abClxTag)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.abClxLength)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.abClxIsReadOnly)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.AbclxEU)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.abClxDataItem)
+                    </td>                    
+                    <td>
+                        @Html.DisplayFor(Model=> item.AbclxConversionType)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.id">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.id">Detalhes</a> |
+                        <a asp-action="Delete" asp-route-id="@item.id">Excluir</a> |
+                    </td>
+                </tr>
+            }
+        }
+    </table>
+    <table class="table" id="Modbus" style="display: none">
+        <th>
+            @Html.DisplayNameFor(model => model.modbusDataItem)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.modbusUnitId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.modbusStartAdress)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.modbusLength)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.modbusitemConversionRate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.modbustriggerTimeInMilliseconds)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.modbustriggerVarianceInPercentage)
+        </th>
+        @foreach (var item in Model)
+        {
+            if (item.modbusDataItem != null)
+            {
+                <tr>
+                    <td>
+                        @Html.CheckBoxFor(model => item.isConnected, new { disabled = "disabled" })
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.modbusDataItem)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.modbusUnitId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.modbusStartAdress)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.modbusLength)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.modbusitemConversionRate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.modbustriggerTimeInMilliseconds)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model=> item.modbustriggerVarianceInPercentage)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.id">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.id">Detalhes</a> |
+                        <a asp-action="Delete" asp-route-id="@item.id">Excluir</a> |
+                    </td>
+                </tr>
+            }
+        }
+    </table>
+@*<div>
+    <select id="SQLDataSource">
+        <option value="">Selecione o servidor</option>
+        @foreach (var item in ViewBag.ListaSqlDataSource)
+        {
+            <option value="@item.sqlEndPoint">@item.sqlDataSource</option>
+        }
+    </select>
+</div>
+<div id="SQLDataSource1" style="display:none">
+    <select id="selectTabelas"></select>
+</div>
+<div class="form-group">
+    <a id="linkCriar" class="btn btn-primary" href="#">Criar Gráfico</a>
+</div>*@
+    <style>
+        /* Target the checkbox by its ID */
+        #item_isConnected {
+            /* Hide the default checkbox appearance */
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            /* Define custom size and appearance */
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            border: 2px solid green; /* Green border */
+            background-color: green; /* Green background */
+            outline: none;
+        }
+
+            /* Define the appearance when checked */
+            #item_isConnected:checked {
+                background-color: green; /* Green background when checked */
+            }
+            /* Red style when unchecked */
+            #item_isConnected:not(:checked) {
+                background-color: red;
+                border-color: red;
+            }
+    </style>
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            const selectElement = $("#dataType");
+            selectElement.on('change', function (event) {
+                const selectedOptionText = selectElement.find("option:selected").text(); // Use selectElement to find the selected option
+                switch (selectedOptionText) {
+                    case "Cip":
+                        //console.log("Selected case: Cip");
+                        $('#Cip').css("display", "block");
+                        $('#opcDa').css("display", "none");
+                        $('#SQLDataSource').css("display", "none");
+                        $('#SQLDataSource1').css("display", "none");
+                        $('#Abclx').css("display", "none");
+                        break;
+                    case "opcDa":
+                       // console.log("Selected case: opcDa");
+                        $('#opcDa').css("display", "block");
+                        $('#Cip').css("display", "none");
+                        $('#SQLDataSource').css("display", "none");
+                        $('#SQLDataSource1').css("display", "none");
+                        $('#Abclx').css("display", "none");
+                        break;
+                    case "SQLDataSource":
+                        //console.log("Selected case: SQLDataSource");
+                        $('#opcDa').css("display", "none");
+                        $('#Cip').css("display", "none");
+                        $('#SQLDataSource').css("display", "block");
+                        $('#SQLDataSource1').css("display", "block");
+                        $('#Abclx').css("display", "none");
+                        break;
+                    case "AllenBradleyClx":
+                        //console.log("Selected case: SQLDataSource");
+                        $('#Abclx').css("display", "");
+                        $('#Modbus').css("display", "none");
+                        $('#opcDa').css("display", "none");
+                        $('#Cip').css("display", "none");
+                        $('#SQLDataSource').css("display", "none");
+                        $('#SQLDataSource1').css("display", "none");
+                        break;
+                    case "Modbus":
+                        //console.log("Selected case: SQLDataSource");
+                        $('#Modbus').css("display", "");
+                        $('#Abclx').css("display", "none");
+                        $('#opcDa').css("display", "none");
+                        $('#Cip').css("display", "none");
+                        $('#SQLDataSource').css("display", "none");
+                        $('#SQLDataSource1').css("display", "none");
+                        break;
+                    default:
+                        console.log("Unknown case");
+                        break;
+                }
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('#SQLDataSource').on('change', function () {
+                var bancoSelecionado = $(this).val();
+                carregarTabelas(bancoSelecionado);
+            });
+        });
+
+        function carregarTabelas(bancoSelecionado) {
+            $.ajax({
+                url: '@Url.Action("GetSqlTables", "DataSourceItem")',
+                type: 'POST',
+                data: { nomeBanco: bancoSelecionado },
+                success: function (data) {
+                    var selectTabelas = $('#selectTabelas');
+                    selectTabelas.empty();
+                    $.each(data, function (index, tabela) {
+                        selectTabelas.append('<option value="' + tabela + '">' + tabela + '</option>');
+                    });
+                },
+                error: function () {
+                    alert('Ocorreu um erro ao carregar as tabelas.');
+                }
+            });
+        }
+    </script>
+
+
+<script>
+    $(document).ready(function() {
+        $('#linkCriar').click(function() {
+            var selectedBanco = $('#SQLDataSource').val();
+            var selectedTabela = $('#selectTabelas').val();
+            
+            // Construa a URL com os parâmetros
+            var url = '@Url.Action("CreateSqlGraph", "DataSourceItem")';
+            url += '?selectedBanco=' + selectedBanco + '&selectedTabela=' + selectedTabela;
+            
+            // Redireciona para a nova view
+            window.location.href = url;
+        });
+    });
+</script>
+@* script para checkbox verde/vermelha *@
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Get the checkbox element
+            var checkbox = $('#item_isConnected');
+
+            // Function to update checkbox style based on its value (true/false)
+            function updateCheckboxStyle() {
+                if (checkbox.prop('checked')) {
+                    checkbox.addClass('green-checkbox').removeClass('red-checkbox');
+                } else {
+                    checkbox.addClass('red-checkbox').removeClass('green-checkbox');
+                }
+            }
+
+            // Call the function on page load and whenever the checkbox state changes
+            updateCheckboxStyle();
+            checkbox.change(updateCheckboxStyle);
+        });
+        const reloadInterval = 15000; // Change this value to your desired time in milliseconds
+
+        // Function to reload the page at regular intervals
+        const reloadTimer = setInterval(function () {
+            location.reload();
+        }, reloadInterval);
+
+        // Clear the interval when the page is unloaded or refreshed
+        window.onbeforeunload = function () {
+            clearInterval(reloadTimer);
+        };
+    </script>
+

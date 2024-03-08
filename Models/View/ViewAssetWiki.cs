@@ -16,6 +16,12 @@ namespace TsaEnergy.Models.View
         public string json { get; set; }
 
         [NotMapped]
+        public List<TsaEnergy.Models.Entities.Dashboard> listDashboard { get; set; }
+
+        [NotMapped]
+        public List<TsaEnergy.Models.Entities.PanelsGrafana> listPanel { get; set; }
+
+        [NotMapped]
         public string urlPanel { get; set; }
 
         [NotMapped]

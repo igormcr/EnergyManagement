@@ -1,0 +1,451 @@
+﻿@model TsaEnergy.Models.Entities.DataSourceItemModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (!string.IsNullOrWhiteSpace(TempData["message"] as string))
+{
+
+    <div class="alert alert-danger">
+        <div>@TempData["message"].ToString()</div>
+    </div>
+}
+<div id="selectData">
+    <h1>Criação</h1>
+    <select id="dataType">
+        <option value="">-- Por favor selecione a opção --</option>
+        <option value="opcDa">opcDa</option>
+        <option value="Cip">Cip</option>
+        <option value="AllenBradleyClx">AllenBradleyClx</option>
+        <option value="ModbusItem">Modbus</option>
+        @*
+        <option value="AllenBradleyPlc">AllenBradleyPlc</option>
+        <option value="AllenBradleySlc">AllenBradleySlc</option>
+        <option value="ModbusSlave">ModbusSlave</option>
+        <option value="MQTT">MQTT</option>
+        <option value="Navtech">Navtech</option>
+        <option value="oem6">oem6</option>
+        <option value="Siemens">Siemens</option>
+        <option value="TripleIn">TripleIn</option>
+        <option value="QuestDb">QuestDb</option>
+        <option value="SQLServer">SQLServer</option>*@
+    </select>
+</div>
+<form asp-action="Create">
+    @* <div class="col-md-4"> *@
+    <div class="split-screen">
+        <div class="left-pane">
+            <div class="form-group" style="display: none" id="opcDa">
+                @if (!Model.LstDataSource.Any())
+                {
+
+                    <text>
+                        Crie uma fonte de dados para adicionar uma váriavel (opcDa)
+                    </text>
+                    <a asp-controller="DataSourceModel" asp-action="create">Clique aqui para cadastrar uma Fonte de Dados</a>
+                }
+
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+                @if (Model.LstDataSource.Count != 0)
+                {
+                    <label>Nome do Grupo</label>
+                    <select class="form-control" asp-for="LstDataSource[0].opcDaName" asp-items="@(new SelectList(Model.LstDataSource, "opcDaName", "opcDaName"))">
+                        <option value="">-- Por favor selecione a opção --</option>
+                    </select>
+
+                    <label>Prog Id</label>
+                    <select class="form-control" asp-for="LstDataSource[0].opcDaProgId" asp-items="@(new SelectList(Model.LstDataSource, "opcDaProgId", "opcDaProgId"))">
+                        <option value="">-- Por favor selecione a opção --</option>
+                    </select>
+
+
+                    <div class="form-group" id="qstTable">
+                        <span asp-validation-for="qstTable" class="text-danger"></span>
+                        <label asp-for="qstTable" class="control-label"></label>
+                        <input asp-for="qstTable" class="form-control" placeholder="" readonly />
+                    </div>
+
+                    <div class="form-group" id="opcDaSampleThreshold">
+                        <span asp-validation-for="opcDaSampleThreshold" class="text-danger"></span>
+                        <label asp-for="opcDaSampleThreshold" class="control-label"></label>
+                        <input asp-for="opcDaSampleThreshold" class="form-control" placeholder="50" />
+                    </div>
+                    <div class="form-group" id="opcDaSampleValueThreshold">
+                        <span asp-validation-for="opcDaSampleValueThreshold" class="text-danger"></span>
+                        <label asp-for="opcDaSampleValueThreshold" class="control-label"></label>
+                        <input asp-for="opcDaSampleValueThreshold" class="form-control" placeholder="0.5" />
+                    </div>
+                    <div class="form-group" id="opcDaTag">
+                        <span asp-validation-for="opcDaItemId" class="text-danger"></span>
+                        <label asp-for="opcDaItemId" class="control-label"></label>
+                        <input asp-for="opcDaItemId" class="form-control" placeholder="Simulation Examples.Functions.Ramp1" />
+                    </div>
+                    @for (int i = 0; i < Model.LstDataSource.Count; i++)
+                    {
+                        <input type="hidden" asp-for="LstDataSource[i].opcDaName" />
+                        <input type="hidden" asp-for="id" />
+                    }
+                }
+            </div>
+            <div class="form-group" style="display: none" id="AllenBradleyClx">
+                @if (Model.LstDataSource.Count != 0)
+                {
+                    <label>Select Datasource</label>
+@*                     <span asp-validation-for="abClxServerName" class="text-danger"></span>
+                    <label asp-for="abClxServerName" class="control-label">Fonte de Dados</label>
+                    @if (Model.LstDataSource.Count != 0)
+                    {
+                        // Filter out null or empty values from the Model.LstDataSource list in Razor
+                        var filteredList = Model.LstDataSource.Where(item => !string.IsNullOrEmpty(item?.abClxName)).ToList();
+                        <select class="form-control" asp-for="LstDataSource[0].abClxName" asp-items="@(new SelectList(filteredList, "abClxName", "abClxName"))">
+                            <option value="">-- Por favor selecione a opção --</option>
+                        </select>
+                    }
+                    else
+                    {
+                        <p>Nenhuma Fonte de Dados encontrada,por favor cadastre uma Fonte de dados</p>
+                        <input asp-for="abClxServerName" class="form-control" placeholder="Simulation Examples.Functions.Ramp1" />
+                    } *@
+                    <span asp-validation-for="abClxServerName" class="text-danger"></span>
+                    <label asp-for="abClxServerName" class="control-label"></label>
+                    <input asp-for="abClxServerName" class="form-control" placeholder="abClxServerName" />
+
+                    @*                     <span asp-validation-for="abClxDataItem" class="text-danger"></span>
+                <label asp-for="abClxDataItem" class="control-label"></label>
+                <input asp-for="abClxDataItem" class="form-control" placeholder="abClxDataItem" /> *@
+
+                    <span asp-validation-for="abClxTag" class="text-danger"></span>
+                    <label asp-for="abClxTag" class="control-label"></label>
+                    <input asp-for="abClxTag" class="form-control" placeholder="abClxTag" />
+
+                    <span asp-validation-for="abClxLength" class="text-danger"></span>
+                    <label asp-for="abClxLength" class="control-label"></label>
+                    <input asp-for="abClxLength" class="form-control" placeholder="abClxLength" />
+
+                    <span asp-validation-for="abClxIsReadOnly" class="text-danger"></span>
+                    <label asp-for="abClxIsReadOnly" class="control-label"></label>
+                    @* <input asp-for="abClxIsReadOnly" class="form-control" placeholder="abClxIsReadOnly" /> *@
+                    <select class="form-control" asp-for="abClxIsReadOnly">
+                        <option value="True">True</option>
+                        <option value="False">False</option>
+                    </select>
+
+
+                    <span asp-validation-for="triggerTimeInMilliseconds" class="text-danger"></span>
+                    <label asp-for="triggerTimeInMilliseconds" class="control-label"></label>
+                    <input asp-for="triggerTimeInMilliseconds" class="form-control" placeholder="60" />
+                    <span asp-validation-for="triggerVarianceInPercentage" class="text-danger"></span>
+                    <label asp-for="triggerVarianceInPercentage" class="control-label"></label>
+                    <input asp-for="triggerVarianceInPercentage" class="form-control" placeholder="0,1" />
+                }
+                else
+                {
+                    <p>Nenhuma Fonte de Dados encontrada,por favor cadastre uma Fonte de dados</p>
+                }
+            </div>
+            <div class="form-group" style="display: none" id="Cip">
+                @if (Model.LstDataSource.Count != 0)
+                {
+                    @* <span asp-validation-for="cipServerName" class="text-danger"></span>
+                    <label asp-for="cipServerName" class="control-label">Fonte de Dados</label>
+                    @if (Model.LstDataSource.Count != 0)
+                    {
+                        <select class="form-control" asp-for="LstDataSource[0].cipName" asp-items="@(new SelectList(Model.LstDataSource, "cipName", "cipName"))">
+                            <option value="">-- Por favor selecione a opção --</option>
+                        </select>
+                    }
+                    else
+                    {
+                        <p>Nenhuma Fonte de Dados encontrada,por favor cadastre uma Fonte de dados</p>
+                    } *@
+
+@*                     <span asp-validation-for="LstDataSource[0].cipName" class="text-danger"></span>
+                    <label asp-for="LstDataSource[0].cipName" class="control-label"></label>
+                    <input asp-for="LstDataSource[0].cipName" class="form-control" placeholder="Simulation Examples.Functions.Ramp1" />
+
+                    <label>cipIpEndPoint</label>
+                    <span asp-validation-for="LstDataSource[0].cipIpEndPoint" class="text-danger"></span>
+                    <label asp-for="LstDataSource[0].cipIpEndPoint" class="control-label"></label>
+                    <select class="form-control" asp-for="LstDataSource[0].cipIpEndPoint" asp-items="@(new SelectList(Model.LstDataSource, "cipIpEndPoint", "cipIpEndPoint"))">
+                        <option value="">-- Por favor selecione a opção --</option>
+                    </select> *@
+                    <span asp-validation-for="cipItemTag" class="text-danger"></span>
+                    <label asp-for="cipItemTag" class="control-label"></label>
+                    <input asp-for="cipItemTag" class="form-control" placeholder="Simulation Examples.Functions.Ramp1" />
+
+                    <label asp-for="cipItemType" class="control-label"></label>
+                    <select asp-for="cipItemType" class="form-control">
+                        <option value="bool">bool</option>
+                        <option value="DINT">DINT</option>
+                    </select>
+                    <span asp-validation-for="cipItemType" class="text-danger"></span>
+
+                    <span asp-validation-for="cipItemDataItem" class="text-danger"></span>
+                    <label asp-for="cipItemDataItem" class="control-label"></label>
+                    <input asp-for="cipItemDataItem" class="form-control" placeholder="Simulation Examples.Functions.Ramp1" />
+
+                    <span asp-validation-for="cipItemDimension" class="text-danger"></span>
+                    <label asp-for="cipItemDimension" class="control-label"></label>
+                    <input asp-for="cipItemDimension" class="form-control" placeholder="Simulation Examples.Functions.Ramp1" />
+
+                    <span asp-validation-for="tableName" class="text-danger"></span>
+                    <label asp-for="tableName" class="control-label"></label>
+                    <input asp-for="tableName" class="form-control" placeholder="table" />
+
+                    <span asp-validation-for="triggerTimeInMilliseconds" class="text-danger"></span>
+                    <label asp-for="triggerTimeInMilliseconds" class="control-label"></label>
+                    <input asp-for="triggerTimeInMilliseconds" class="form-control" placeholder="60" />
+                    <span asp-validation-for="triggerVarianceInPercentage" class="text-danger"></span>
+                    <label asp-for="triggerVarianceInPercentage" class="control-label"></label>
+                    <input asp-for="triggerVarianceInPercentage" class="form-control" placeholder="0,1" />
+
+
+                }
+                else
+                {
+                    <p>Nenhuma Fonte de Dados encontrada,por favor cadastre uma Fonte de dados</p>
+                }
+            </div>
+
+
+            <div class="form-group" style="display: none" id="Modbus">
+       <h4>Adicionar Dados - Modbus</h4>
+
+                @* <span asp-validation-for="cipServerName" class="text-danger"></span> *@
+@*                 <label class="control-label">Fonte de Dados</label>
+                <select class="form-control" asp-for="LstDataSource[0].modbusName" asp-items="@(new SelectList(Model.LstDataSource, "modbusName", "modbusName"))">
+                        <option value="">-- Por favor selecione a opção --</option>
+                    </select>
+
+                    <span asp-validation-for="modbusDataItem" class="text-danger"></span> *@
+                <label asp-for="modbusDataItem" class="control-label">Nome do Dado</label>
+                <input asp-for="modbusDataItem" class="form-control" placeholder="modbusDataItem" />
+
+
+                    <span asp-validation-for="modbusUnitId" class="text-danger"></span>
+                <label asp-for="modbusUnitId" class="control-label">Id da Unidade</label>
+                <input asp-for="modbusUnitId" class="form-control" placeholder="1" />
+
+                    <span asp-validation-for="modbusStartAdress" class="text-danger"></span>
+                <label asp-for="modbusStartAdress" class="control-label">Endereço Inicial de Consulta</label>
+                <input asp-for="modbusStartAdress" class="form-control" placeholder="0" />
+                
+                <span asp-validation-for="modbusLength" class="text-danger"></span>
+                <label asp-for="modbusLength" class="control-label">Comprimento</label>
+                <input asp-for="modbusLength" class="form-control" placeholder="1" />
+
+                    <span asp-validation-for="triggerTimeInMilliseconds" class="text-danger"></span>
+                    <label asp-for="triggerTimeInMilliseconds" class="control-label"></label>
+                    <input asp-for="triggerTimeInMilliseconds" class="form-control" placeholder="60" />
+
+                    <span asp-validation-for="triggerVarianceInPercentage" class="text-danger"></span>
+                    <label asp-for="triggerVarianceInPercentage" class="control-label"></label>
+                    <input asp-for="triggerVarianceInPercentage" class="form-control" placeholder="0,1" />                
+
+            </div>
+
+        </div>
+
+        <div id="right-pane">
+            <div class="form-group" id="ConversionTable" style="display: none">
+                <br />
+                <h4>Escalonamento / Conversão de Dados</h4>
+
+                <span asp-validation-for="EngiUnit" class="text-danger"></span>
+                <label asp-for="EngiUnit" class="control-label"></label>
+                <input asp-for="EngiUnit" class="form-control" placeholder="Cº" />
+
+                <span asp-validation-for="ConversionType" class="text-danger"></span>
+                <label asp-for="ConversionType" class="control-label"></label>
+                <select class="form-control" asp-for="ConversionType" asp-items="@(new SelectList(Model.LstDataSource, "opcDaProgId", "opcDaProgId"))">
+                    <option value="float">float</option>
+                    <option value="int16">int16</option>
+                    <option value="int32">int32</option>
+                </select>
+
+                <h5>Escala da variável de leitura</h5>
+                <label for="minValue1">Min Value 1:</label>
+                <input type="number" id="minValue1" class="form-control" />
+                <label for="maxValue1">Max Value 1:</label>
+                <input type="number" id="maxValue1" class="form-control" />
+                <br />
+                <h5>Escala de variável historiada</h5>
+                <label for="minValue2">Min Value 2:</label>
+                <input type="number" id="minValue2" class="form-control" />
+                <label for="maxValue2">Max Value 2:</label>
+                <input type="number" id="maxValue2" class="form-control" />
+                <br />
+
+                <button id="calculateButton" onclick="">Calculate</button>
+                <br />
+                <label for="ConversionRate">Conversion Rate:</label>
+                <input name="ConversionRate" type="text" id="ConversionRate" name="ConversionRate" readonly>
+                <button id="ConversionConfirm">Confirm</button>
+
+            </div>
+            <div class="form-group" id="opcDaConversionRate" style="display: none">
+                <span asp-validation-for="opcDaConversionRate" class="text-danger"></span>
+                <label asp-for="opcDaConversionRate" class="control-label"></label>
+                <input asp-for="opcDaConversionRate" class="form-control" placeholder="1" readonly />
+            </div>
+            <div class="form-group" id="cipConversionRate" style="display: none">
+                <span asp-validation-for="cipConversionRate" class="text-danger"></span>
+                <label asp-for="cipConversionRate" id="cipConversionRate" class="control-label"></label>
+                <input asp-for="cipConversionRate" id="cipConversionRate" class="form-control" placeholder="Result" readonly/>
+            </div>
+            <div class="form-group" id="itemConversionRate" style="display: none">
+                <span asp-validation-for="itemConversionRate" class="text-danger"></span>
+                <label asp-for="itemConversionRate" id="itemConversionRate" class="control-label"></label>
+                <input asp-for="itemConversionRate" id="itemConversionRate" class="form-control" placeholder="Result" readonly />
+            </div>
+            <div class="form-group">
+                <br />
+                <input id="buttonsave" type="submit" value="Save" class="btn btn-primary" style="display:none" />
+            </div>
+            <br />
+            <div id="VoltarIndex" style="display:none">
+                <a asp-action="Index">Voltar para lista</a>
+            </div>
+        </div>
+</form>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        const cipConversionRate = document.getElementById("cipConversionRate");
+        cipConversionRate.style.display = "none";
+        const selectElement = $("#dataType");
+        selectElement.on('change', function (event) {
+            const selectedOptionText = selectElement.find("option:selected").text(); // Use selectElement to find the selected option
+            switch (selectedOptionText) {
+                case "Cip":
+                    console.log("Selected case: Cip");
+                    $('#Cip').css("display", "");
+                    $('#VoltarIndex').css("display", "");
+                    $('#buttonsave').css("display", "");
+                    $('#cipConversionRate').css("display","");
+                    $('#opcDaConversionRate').css("display", "none");
+                    $('#selectData').css("display", "none");
+                    $('#opcDa').css("display", "none");
+                    break;
+                case "AllenBradleyClx":
+                    console.log("Selected case: AbClx");
+                    $('#AllenBradleyClx').css("display", "");
+                    $('#VoltarIndex').css("display", "");
+                    $('#itemConversionRate').css("display", "");
+                    $('#buttonsave').css("display", "");
+                    $('#Cip').css("display", "none");
+                    $('#cipConversionRate').css("display", "none");
+                    $('#opcDaConversionRate').css("display", "none");
+                    $('#selectData').css("display", "none");
+                    $('#opcDa').css("display", "none");
+                    break;
+                case "opcDa":
+                    console.log("Selected case: opcDa");
+                    $('#opcDa').css("display", "");
+                    $('#VoltarIndex').css("display", "");
+                    $('#buttonsave').css("display", "");
+                    $('#opcDaConversionRate').css("display", "");
+                    $('#Cip').css("display", "none");
+                    $('#cipConversionRate').css("display", "none");
+                    $('#selectData').css("display", "none");
+                    break;
+                case "Modbus":
+                    console.log("Selected case: Modbus");                    
+                    $('#Modbus').css("display", "");
+                    $('#VoltarIndex').css("display", "");
+                    $('#buttonsave').css("display", "");
+                    $('#opcDa').css("display", "none");
+                    $('#opcDaConversionRate').css("display", "none");
+                    $('#Cip').css("display", "none");
+                    $('#cipConversionRate').css("display", "none");
+                    $('#selectData').css("display", "none");
+                    break;
+                default:
+                    console.log("Unknown case");
+                    break;
+            }
+            if (selectedOptionText.value != "") {
+                $('#ConversionTable').css("display", "");
+            }
+        });
+
+        var calculateButton = document.getElementById('calculateButton');
+        calculateButton.addEventListener('click', function (event) {
+            event.preventDefault(); // Prevent the default form submission behavior
+            calcularRegraDeTres();
+            console.log('Calculation performed');
+        });
+
+        var conversionConfirm = document.getElementById('ConversionConfirm');
+        conversionConfirm.addEventListener('click', function (event) {
+            event.preventDefault();
+            let sourceElement = document.querySelector('input[id="ConversionRate"]');
+            // Add destination element to each driver
+            let destinationElementopcda = $('input[name="opcDaConversionRate"]').val();
+            $('input[id="opcDaConversionRate"]').val(sourceElement.value);
+
+            let destinationElementcip = $('input[name="cipConversionRate"]').val();
+            $('input[id="cipConversionRate"]').val(sourceElement.value);
+            console.log('Copy performed');
+            let destinationElementItem = $('input[name="itemConversionRate"]').val();
+            $('input[id="itemConversionRate"]').val(sourceElement.value);
+            console.log('Copy performed');
+        });
+        function calcularRegraDeTres() {
+            var minValue1 = parseFloat(document.getElementById('minValue1').value);
+            var maxValue1 = parseFloat(document.getElementById('maxValue1').value);
+            var minValue2 = parseFloat(document.getElementById('minValue2').value);
+            var maxValue2 = parseFloat(document.getElementById('maxValue2').value);
+            var ConversionRateInput = document.querySelector('[name="ConversionRate"]');
+            var ConversionRate;
+
+            // Check if all values are valid numbers
+            if (!isNaN(minValue1) && !isNaN(maxValue1) && !isNaN(minValue2) && !isNaN(maxValue2)) {
+                // Calculate the result using the rule of three
+                // Assuming we want the result to be the ratio between the two sets of values
+                if (minValue1 <= minValue2) {
+                    ConversionRate = (maxValue2 - minValue2) / (maxValue1 - minValue1);
+                    ConversionRateInput.value = ConversionRate.toFixed(10);
+                }
+                else if (minValue1 >= minValue2) {
+                    ConversionRate = (maxValue1 - minValue1) / (maxValue2 - minValue2);
+                    ConversionRateInput.value = ConversionRate.toFixed(10);
+                }
+                // Set the calculated result to the cipConversionRate input field
+                // Adjust the precision as needed
+                // Adjust the precision as needed
+            } else {
+                // Handle invalid input
+                ConversionRateInput.value = ''; // Clear the input field if invalid input is detected
+                console.log('Please enter valid numbers for all fields.');
+            }
+        }
+    });
+</script>
+<style>
+    .split-screen {
+        display: flex;
+        height: 100vh; /* Full viewport height */
+        width: 100%; /* Full width */
+    }
+
+    .left-pane,
+    .right-pane {
+        /* flex: 1;  */
+        overflow-y: auto; /* Enable vertical scrolling if content exceeds pane height */
+        padding: 20px; /* Add padding for spacing */;
+        width:50%;
+    }
+    .card-body{
+        display: flex;
+    }
+
+    .dataType{
+        height: 10px;
+        width: 5px;
+    }
+</style>
+

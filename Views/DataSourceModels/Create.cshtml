@@ -1,0 +1,455 @@
+﻿@model TsaEnergy.Models.Entities.DataSourceModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<div class="row">
+    <h4 id="hideHeaderAfterSelected">Adicionar Fontes de Dados</h4>
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group" id="dataSourceName">
+                <span asp-validation-for="dataSourceName" class="text-danger"></span>
+                <label asp-for="dataSourceName" class="control-label">Tipo da Fonte de Dados</label>
+                <select id="dataSourceName" class="form-control" name="dataSourceName" asp-items="ViewBag.dataSourceName">
+                    <option value="">-- Por favor selecione a opção --</option>
+                    @*<option value="Banco de Dados">Banco de Dados</option>*@
+                    <option value="CLP">CLP</option>
+                    <option value="SystemVariable">SystemVariable</option>
+                </select>
+            </div>
+            <div class="form-group" style="display: none" id="dataSourceType">
+                <span asp-validation-for="dataSourceType" class="text-danger"></span>
+                <label asp-for="dataSourceType" class="control-label">Tecnologia da Fonte de Dados</label>
+                <select class="form-control" name="dataSourceType" asp-items="ViewBag.dataSourceType">
+                    <option value="">-- Por favor selecione a opção --</option>
+                    <option value="opcDa">opcDa</option>
+                    <option value="Cip">Cip</option>
+                    <option value="IotGetways">IotGetways</option>
+                    <option value="IpEndpoint">IpEndpoint</option>
+                    <option value="OpcDaGroup">OpcDaGroup</option>
+                    <option value="AllenBradleyClx">AllenBradleyClx</option>
+                    <option value="ModBus">ModBus</option>
+                    @*<option value="SQLDataSource">SQLDataSource</option>*@
+                    @*
+                    <option value="AllenBradleyPlc">AllenBradleyPlc</option>
+                    <option value="AllenBradleySlc">AllenBradleySlc</option>
+                    <option value="ModbusSlave">ModbusSlave</option>
+                    <option value="ModbusMaster">ModbusMaster</option>
+                    <option value="MQTT">MQTT</option>
+                    <option value="Navtech">Navtech</option>
+                    <option value="oem6">oem6</option>
+                    <option value="Siemens">Siemens</option>
+                    <option value="TripleIn">TripleIn</option>*@
+                </select>
+            </div>
+            <div class="form-group" style="display: none" id="dataSourceDescription">
+                <span asp-validation-for="dataSourceDescription" class="text-danger"></span>
+                <label asp-for="dataSourceDescription" class="control-label">Descrição</label>
+                <input asp-for="dataSourceDescription" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="dataBaseType">
+                <span asp-validation-for="dataBaseType" class="text-danger"></span>
+                <label asp-for="dataBaseType" class="control-label">Tipo do Banco de Dados</label>
+                <select class="form-control" name="dataBaseType" asp-items="ViewBag.dataBaseType">
+                    <option value="">-- Por favor selecione a opção --</option>
+                    <option value="QuestDb">QuestDb</option>
+                    <option value="SQLServer">SQLServer</option>
+                </select>
+            </div>          
+
+            <div class="form-group" style="display: none" id="opcDaServer">
+                <p>É possível cadastrar apenas um grupo novo, caso seja no mesmo server, basta não preencher os campos do server, apenas os campos abaixo do grupo:</p>
+                <p>Deseja cadastrar apenas o grupo?</p>
+                <label>
+                    <input type="checkbox" id="checkboxGroupOnly"> Cadastrar apenas o grupo
+                </label>
+                <br />
+
+                <span asp-validation-for="opcDaServer" class="text-danger"></span>
+                <br />
+                <div class="form-group" style="display: none" id="SelectedOpcDa">
+                    @if (ViewData["OpcDaSelectList"] != null)
+                    {
+                        @*                     <select class="form-control" asp-for="opcDaProgId" asp-items="@(new SelectList(Model.opcDaProgId, "opcDaProgId", "opcDaProgId"))">
+                    <option value="">-- Por favor selecione a opção --</option>
+                    </select> *@
+                        @Html.DropDownList("SelectedOpcDa", ViewData["OpcDaSelectList"] as IEnumerable<SelectListItem>, "Selecione o Server OpcDa", new { @class = "form-control" })
+                    }
+                    else
+                    {
+                        <p>É necessário ter um server cadastrado antes. </p>
+                    }
+                </div>
+                <label asp-for="opcDaServer" class="control-label">Ip do Servidor</label>
+                <input asp-for="opcDaServer" class="form-control" placeholder="127.0.0.1" />
+                <span asp-validation-for="opcDaTypeName" class="text-danger"></span>
+                <label asp-for="opcDaTypeName" class="control-label">Nome do Tipo</label>
+                <input asp-for="opcDaTypeName" class="form-control" placeholder="DefaultQuestDBTable" />
+            </div>
+            <div class="form-group" style="display: none" id="opcDaName">
+                <span asp-validation-for="opcDaName" class="text-danger"></span>
+                <label asp-for="opcDaName" class="control-label">Nome do Grupo</label>
+                <input asp-for="opcDaName" class="form-control" placeholder="Simulation Examples.Functions" />
+            </div>
+           
+            <div class="form-group" style="display: none" id="opcDaProgId">
+                <span asp-validation-for="opcDaProgId" class="text-danger"></span>
+                <label asp-for="opcDaProgId" class="control-label">Prog ID</label>
+                <input asp-for="opcDaProgId" class="form-control" placeholder="Kepware.KEPServerEx.V5" />
+            </div>           
+            <div class="form-group" style="display: none" id="sqlDataSource">
+                <span asp-validation-for="sqlDataSource" class="text-danger"></span>
+                <label asp-for="sqlDataSource" class="control-label">SQL DataSource</label>
+                <input asp-for="sqlDataSource" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlEndPoint">
+                <span asp-validation-for="sqlEndPoint" class="text-danger"></span>
+                <label asp-for="sqlEndPoint" class="control-label">SQL EndPoint</label>
+                <input asp-for="sqlEndPoint" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlUser">
+                <span asp-validation-for="sqlUser" class="text-danger"></span>
+                <label asp-for="sqlUser" class="control-label">SQL User</label>
+                <input asp-for="sqlUser" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlPw">
+                <span asp-validation-for="sqlPw" class="text-danger"></span>
+                <label asp-for="sqlPw" class="control-label">SQL Password</label>
+                <input asp-for="sqlPw" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlAutentication">
+                <span asp-validation-for="sqlAutentication" class="text-danger"></span>
+                <label asp-for="sqlAutentication" class="control-label">SQL Autentication</label>
+                <input asp-for="sqlAutentication" class="form-control" />
+            </div>
+           
+            <div class="form-group" style="display: none" id="questServerIp">
+                <span asp-validation-for="questServerIp" class="text-danger"></span>
+                <label asp-for="questServerIp" class="control-label">questServerIp</label>
+                <input asp-for="questServerIp" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="questTableName">
+                <span asp-validation-for="questTableName" class="text-danger"></span>
+                <label asp-for="questTableName" class="control-label">questTableName</label>
+                <input asp-for="questTableName" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="questDbUser">
+                <span asp-validation-for="questDbUser" class="text-danger"></span>
+                <label asp-for="questDbUser" class="control-label">questDbUser</label>
+                <input asp-for="questDbUser" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="questDbPass">
+                <span asp-validation-for="questDbPass" class="text-danger"></span>
+                <label asp-for="questDbPass" class="control-label">questDbPass</label>
+                <input asp-for="questDbPass" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlServerIp">
+                <span asp-validation-for="sqlServerIp" class="text-danger"></span>
+                <label asp-for="sqlServerIp" class="control-label">sqlServerIp</label>
+                <input asp-for="sqlServerIp" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlTableName">
+                <span asp-validation-for="sqlTableName" class="text-danger"></span>
+                <label asp-for="sqlTableName" class="control-label">sqlTableName</label>
+                <input asp-for="sqlTableName" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlDbUser">
+                <span asp-validation-for="sqlDbUser" class="text-danger"></span>
+                <label asp-for="sqlDbUser" class="control-label">sqlDbUser</label>
+                <input asp-for="sqlDbUser" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="sqlDbPass">
+                <span asp-validation-for="sqlDbPass" class="text-danger"></span>
+                <label asp-for="sqlDbPass" class="control-label">sqlDbPass</label>
+                <input asp-for="sqlDbPass" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="Name">
+                <span asp-validation-for="name" class="text-danger"></span>
+                <label asp-for="name" class="control-label">Name</label>
+                <input asp-for="name" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="name">
+                <span asp-validation-for="name" class="text-danger"></span>
+                <label asp-for="name" class="control-label">name</label>
+                <input asp-for="name" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="ipEndpointName">
+                <span asp-validation-for="ipEndpointName" class="text-danger"></span>
+                <label asp-for="ipEndpointName" class="control-label">ipEndpointName</label>
+                <input asp-for="ipEndpointName" class="form-control" />
+            </div>
+            <div class="form-group" style="display: none" id="commandInCSV">
+                <span asp-validation-for="commandInCSV" class="text-danger"></span>
+                <label asp-for="commandInCSV" class="control-label">commandInCSV</label>
+                <input asp-for="commandInCSV" class="form-control" />
+            </div>
+            @* Lógica Variável de Sistema *@
+            <div class="form-group" style="display: none" id="QuerySysVar">
+                <span asp-validation-for="VariableName" class="text-danger"></span>
+                <label asp-for="VariableName" class="control-label">Nome da Variável</label>
+                <input asp-for="VariableName" class="form-control" placeholder="Variavel de Soma" />
+
+                <span asp-validation-for="ExpressionString" class="text-danger"></span>
+                <label asp-for="ExpressionString" class="control-label">Expressão</label>
+                <input asp-for="ExpressionString" class="form-control" placeholder="SUM(Ramp1, Sine2)" />
+
+                <span asp-validation-for="TableName" class="text-danger"></span>
+                <label asp-for="TableName" class="control-label">Tabela QuestDb</label>
+                <input asp-for="TableName" class="form-control" placeholder="DefaultQuestDBTable" />
+                @*Tabela para colocar método do questdb e facilitar que usuário veja quais variáveis pode inserir,talvez seja necessário uma viewmodel para essa view*@
+                @*                <table class="table" id="SystemVariableQuestDB" style="display: none">
+                <tr>
+                <th>
+                @Html.DisplayNameFor(model => model.QuestDBName)
+                </th>
+                <th>
+                @Html.DisplayNameFor(model => model.QuestDBReturnValue)
+                </th>
+                <th>
+                @Html.DisplayNameFor(model => model.QuestDBDatetime)
+                </th>
+                </tr>
+                @foreach (var item in Model)
+                {
+                @if (item.QuestDBName != null)
+                {
+                <tr>
+                <td>
+                @Html.DisplayFor(Model=> item.QuestDBName)
+                </td>
+                <td>
+                @Html.DisplayFor(Model=> item.QuestDBReturnValue)
+                </td>
+                <td>
+                @Html.DisplayFor(Model=> item.QuestDBDatetime)
+                </td>
+                </tr>
+                }
+                }
+                </table>*@
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Adicionar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<br />
+
+
+<div>
+    <a asp-action="Index">Voltar para a Lista</a>
+</div>
+
+
+
+<script>
+    // Essa função é chamada sempre que houver uma mudança na seleção
+    $('#selectVariableName').on('click', function () {
+        // Obtém os valores selecionados na lista
+        var selectedValues = $('#selectVariableName').val();
+
+        // Atualiza o valor do input com os valores selecionados, separados por vírgula
+        $('#text').val(selectedValues.join(', '));
+
+        // Atualiza o texto na tela com os valores selecionados
+        $('#selectedText').text(selectedValues.join(', '));
+    });
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        let selectElement = document.getElementById("dataSourceName");
+        selectElement.addEventListener('change', (event) => {
+            if ($("#dataSourceName option:selected").text() === "Banco de Dados") {
+                $('#dataBaseType').css("display", "");
+                $('#dataSourceType').css("display", "none");
+            }
+            else if ($("#dataSourceName option:selected").text() === "CLP") {
+                $('#dataSourceType').css("display", "");
+                $('#clpName').css("display", "");
+                $('#dataBaseType').css("display", "none");
+            }
+            else if ($("#dataSourceName option:selected").text() === "SystemVariable") {
+                $('#SystemVariableQuestDB').css("display", "");
+                $('#QuerySysVar').css("display", "");
+                $('#VariableName').css("display", "");
+                $('#ExpressionString').css("display", "");
+                $('#TableName').css("display", "");
+            }
+        });
+        let selectElement2 = document.getElementById("dataBaseType");
+        selectElement2.addEventListener('change', (event) => {
+            if ($("#dataBaseType option:selected").text() === "QuestDb") {
+                $('#questServerIp').css("display", "");
+                $('#questTableName').css("display", "");
+                $('#questDbUser').css("display", "");
+                $('#questDbPass').css("display", "");
+                $('#sqlServerIp').css("display", "none");
+                $('#sqlTableName').css("display", "none");
+                $('#sqlDbUser').css("display", "none");
+                $('#sqlDbPass').css("display", "none");
+            }
+            else if ($("#dataBaseType option:selected").text() === "SQLServer") {
+                $('#sqlServerIp').css("display", "");
+                $('#sqlTableName').css("display", "");
+                $('#sqlDbUser').css("display", "");
+                $('#sqlDbPass').css("display", "");
+                $('#questServerIp').css("display", "none");
+                $('#questTableName').css("display", "none");
+                $('#questDbUser').css("display", "none");
+                $('#questDbPass').css("display", "none");
+            }
+        });
+        let selectElement3 = document.getElementById("dataSourceType");
+        selectElement3.addEventListener('change', (event) => {
+            switch ($("#dataSourceType option:selected").text()) {
+                case "AllenBradleyClx":
+                    $('#AbClx').css("display", "");
+                    $('#dataSourceType').css("display", "none");
+                    $('#dataSourceName').css("display", "none");
+                    $('#hideHeaderAfterSelected').css("display", "none");
+                    break;
+                case "allenBradleyPlc":
+                    $('#allenBradleyPlc5Name').css("display", "");
+                    $('#allenBradleyPlc5Item').css("display", "");
+                    break;
+                case "AllenBradleySlc":
+                    $('#allenBradleySlcName').css("display", "");
+                    $('#allenBradleySlcItem').css("display", "");
+                    break;
+                case "ModbusSlave":
+                    $('#modbusRegister').css("display", "");
+                    $('#modbusTcpSlave').css("display", "");
+                    break;
+                case "ModbusMaster":
+                    $('#modbusReadHoldingRegister').css("display", "");
+                    $('#modbusWriteHoldingRegister').css("display", "");
+                    $('#modbusTcpMaster').css("display", "");
+                    break;
+                case "MQTT":
+                    $('#mqttBroker').css("display", "");
+                    $('#mqttConnection').css("display", "");
+                    $('#mqttPublisher').css("display", "");
+                    $('#mqttSubscriber').css("display", "");
+                    break;
+                case "Navtech":
+                    $('#navtechRadar').css("display", "");
+                    $('#navtechRadar2D').css("display", "");
+                    break;
+                case "oem6":
+                    $('#oem6Gps').css("display", "");
+                    $('#oem6Simulator').css("display", "");
+                    break;
+                case "opcDa":
+                    $('#opcDaServer').css("display", "");
+                    $('#opcDaProgId').css("display", "");
+                    $('#opcDaName').css("display", "");
+                    $('#cipName').css("display", "none");
+                    $('#cipIpEndPoint').css("display", "none");
+                    $('#cipEnableDataItem').css("display", "none");
+                    $('#dataSourceType').css("display", "none");
+                    $('#dataSourceName').css("display", "none");
+                    $('#hideHeaderAfterSelected').css("display", "none");
+                    break;
+                case "OpcDaGroup":
+                    $('#opcDaProgId').css("display", "");
+                    $('#opcDaName').css("display", "");
+                    $('#dataSourceType').css("display", "none");
+                    $('#dataSourceName').css("display", "none");
+                    $('#hideHeaderAfterSelected').css("display", "none");
+                    break;
+                case "Siemens":
+                    $('#siemensDecodedBytes').css("display", "");
+                    $('#siemensPlc').css("display", "");
+                    $('#siemensSingleVariable').css("display", "");
+                    break;
+                case "TripleIn":
+                    $('#vmsController').css("display", "");
+                    $('#laserScanner').css("display", "");
+                    break;
+                case "Cip":
+                    $('#cipName').css("display", "");
+                    $('#cipIpEndPoint').css("display", "");
+                    $('#cipEnableDataItem').css("display", "");
+                    $('#opcDaServer').css("display", "none");
+                    $('#opcDaProgId').css("display", "none");
+                    $('#opcDaName').css("display", "none");
+                    $('#dataSourceType').css("display", "none");
+                    $('#dataSourceName').css("display", "none");
+                    $('#hideHeaderAfterSelected').css("display", "none");
+                    break;
+                case "SQLDataSource":
+                    $('#sqlDataSource').css("display", "");
+                    $('#sqlEndPoint').css("display", "");
+                    $('#sqlDataItem').css("display", "");
+                    $('#sqlUser').css("display", "");
+                    $('#sqlPw').css("display", "");
+                    $('#sqlAutentication').css("display", "");
+                    break;
+                case "IpEndpoint":
+                    $('#Name').css("display", "");
+                    $('#Address').css("display", "");
+                    $('#Port').css("display", "");
+                    $('#dataSourceType').css("display", "none");
+                    $('#dataSourceName').css("display", "none");
+                    $('#hideHeaderAfterSelected').css("display", "none");
+                    break;
+                case "IotGetways":
+                    $('#name').css("display", "");
+                    $('#Name').css("display", "");
+                    $('#ipEndpointName').css("display", "");
+                    $('#commandInCSV').css("display", "");
+                    $('#dataSourceType').css("display", "none");
+                    $('#dataSourceName').css("display", "none");
+                    $('#hideHeaderAfterSelected').css("display", "none");
+                    break;
+                case "ModBus":
+                    $('#Modbus').css("display", "");
+                    $('#modbusName').css("display", "");
+                    $('#modbusPort').css("display", "");
+                    $('#modbusIpEndPoint').css("display", "");
+                    $('#modbusScanRate').css("display", "");
+                    $('#modbusEnableDataItem').css("display", "");
+
+                    $('#dataSourceType').css("display", "none");
+                    $('#dataSourceName').css("display", "none");
+                    $('#hideHeaderAfterSelected').css("display", "none");
+                    break;
+            }
+        });
+    });
+    // Get references to the elements
+    const opcDaServerInput = document.querySelector('#opcDaServer input[type="text"]');
+    const opcDaNameInput = document.querySelector('#opcDaName input[type="text"]');
+    const checkboxGroupOnly = document.querySelector('#checkboxGroupOnly');
+    const selectOpcDa = document.querySelector('#checkboxGroupOnly');
+
+    if (checkboxGroupOnly == true) {
+        $('#SelectedOpcDa').css("display", "");
+    }
+
+    // Function to toggle the disabled attribute on other fields
+    function toggleFields() {
+
+        if (checkboxGroupOnly.checked == true) {
+            $('#SelectedOpcDa').css("display", "");
+        }
+
+        opcDaServerInput.disabled = checkboxGroupOnly.checked;
+        opcDaTypeName.disabled = checkboxGroupOnly.checked;
+    }
+
+    // Attach an event listener to the checkbox to trigger the function
+    checkboxGroupOnly.addEventListener('change', toggleFields);
+
+    // Call the function initially to set the initial state based on checkbox status
+    toggleFields();
+</script>

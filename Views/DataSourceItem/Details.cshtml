@@ -1,0 +1,49 @@
+﻿@model TsaEnergy.Models.Entities.DataSourceItemModel
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Detalhes</h1>
+
+<div>
+    <h4>Item</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.opcDaName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaProgId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.opcDaProgId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaItemId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.opcDaItemId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaSampleThreshold)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.opcDaSampleThreshold)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.qstTable)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.qstTable)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.id">Editar</a> |
+    <a asp-action="Index">Voltar para a Lista</a>
+</div>

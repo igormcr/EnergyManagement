@@ -1,0 +1,149 @@
+﻿@model TsaEnergy.Models.Entities.DataSourceModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>DataSourceModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="opcDaServer" class="control-label"></label>
+                <input asp-for="opcDaServer" class="form-control" />
+                <span asp-validation-for="opcDaServer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="opcDaTypeName" class="control-label"></label>
+                <input asp-for="opcDaTypeName" class="form-control" />
+                <span asp-validation-for="opcDaTypeName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="opcDaName" class="control-label"></label>
+                <input asp-for="opcDaName" class="form-control" />
+                <span asp-validation-for="opcDaName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="opcDaProgId" class="control-label"></label>
+                <input asp-for="opcDaProgId" class="form-control" />
+                <span asp-validation-for="opcDaProgId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlDataSource" class="control-label"></label>
+                <input asp-for="sqlDataSource" class="form-control" />
+                <span asp-validation-for="sqlDataSource" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlEndPoint" class="control-label"></label>
+                <input asp-for="sqlEndPoint" class="form-control" />
+                <span asp-validation-for="sqlEndPoint" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlDataItem" class="control-label"></label>
+                <input asp-for="sqlDataItem" class="form-control" />
+                <span asp-validation-for="sqlDataItem" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlUser" class="control-label"></label>
+                <input asp-for="sqlUser" class="form-control" />
+                <span asp-validation-for="sqlUser" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlPw" class="control-label"></label>
+                <input asp-for="sqlPw" class="form-control" />
+                <span asp-validation-for="sqlPw" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlAutentication" class="control-label"></label>
+                <input asp-for="sqlAutentication" class="form-control" />
+                <span asp-validation-for="sqlAutentication" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="questServerIp" class="control-label"></label>
+                <input asp-for="questServerIp" class="form-control" />
+                <span asp-validation-for="questServerIp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="questTableName" class="control-label"></label>
+                <input asp-for="questTableName" class="form-control" />
+                <span asp-validation-for="questTableName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="questDbUser" class="control-label"></label>
+                <input asp-for="questDbUser" class="form-control" />
+                <span asp-validation-for="questDbUser" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="questDbPass" class="control-label"></label>
+                <input asp-for="questDbPass" class="form-control" />
+                <span asp-validation-for="questDbPass" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlServerIp" class="control-label"></label>
+                <input asp-for="sqlServerIp" class="form-control" />
+                <span asp-validation-for="sqlServerIp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlTableName" class="control-label"></label>
+                <input asp-for="sqlTableName" class="form-control" />
+                <span asp-validation-for="sqlTableName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlDbUser" class="control-label"></label>
+                <input asp-for="sqlDbUser" class="form-control" />
+                <span asp-validation-for="sqlDbUser" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="sqlDbPass" class="control-label"></label>
+                <input asp-for="sqlDbPass" class="form-control" />
+                <span asp-validation-for="sqlDbPass" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VariableName" class="control-label"></label>
+                <input asp-for="VariableName" class="form-control" />
+                <span asp-validation-for="VariableName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ExpressionString" class="control-label"></label>
+                <input asp-for="ExpressionString" class="form-control" />
+                <span asp-validation-for="ExpressionString" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TableName" class="control-label"></label>
+                <input asp-for="TableName" class="form-control" />
+                <span asp-validation-for="TableName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="name" class="control-label"></label>
+                <input asp-for="name" class="form-control" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ipEndpointName" class="control-label"></label>
+                <input asp-for="ipEndpointName" class="form-control" />
+                <span asp-validation-for="ipEndpointName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="commandInCSV" class="control-label"></label>
+                <input asp-for="commandInCSV" class="form-control" />
+                <span asp-validation-for="commandInCSV" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="id" />
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

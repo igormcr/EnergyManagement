@@ -349,6 +349,8 @@ namespace TsaEnergy.Controllers
                         dataSourceItemModel.ProgId = dataSourceItemModel.LstDataSource.FirstOrDefault().opcDaProgId;
                         opcItem.tableName = dataSourceItemModel.qstTable;
                         dataSourceItemModel.createdBy = this.User.FindFirstValue(ClaimTypes.Name);
+                        opcItem.createdBy = this.User.FindFirstValue(ClaimTypes.Name);
+                        opcItem.modifiedBy = this.User.FindFirstValue(ClaimTypes.Name);
                         opcItem.opcDaName = dataSourceItemModel.DataItemGroup;
                         opcItem.opcDaProgId = dataSourceItemModel.ProgId;
                         opcItem.opcDaItemId = dataSourceItemModel.opcDaItemId;
@@ -358,6 +360,8 @@ namespace TsaEnergy.Controllers
                         opcItem.opcDaConversionType = dataSourceItemModel.ConversionType;
                         DSAI.DataSource = dataSourceItemModel.LstDataSource.FirstOrDefault().opcDaName;
                         DSAI.DataItem = dataSourceItemModel.opcDaItemId;
+                        DSAI.createdBy = this.User.FindFirstValue(ClaimTypes.Name);
+                        DSAI.modifiedBy = this.User.FindFirstValue(ClaimTypes.Name);
                         DSAI.Type = "OpcDa";
                         try { 
                             opcItem.triggerVarianceInPercentage = double.Parse(dataSourceItemModel.opcDaSampleValueThreshold.ToString().Replace(",", "."), System.Globalization.CultureInfo.InvariantCulture); 
@@ -366,13 +370,13 @@ namespace TsaEnergy.Controllers
                         {
                             Console.WriteLine(ex.ToString());
                         }
-                        if (ModelState.IsValid)
-                        {
+                        //if (ModelState.IsValid)
+                        //{
                             _context.Add(opcItem);
                             _context.Add(DSAI);
                             await _context.SaveChangesAsync();
                             return RedirectToAction(nameof(Index));
-                        }
+                        //}
                     }
                     catch(Exception ex) {  }
                 }

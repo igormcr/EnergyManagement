@@ -1,0 +1,62 @@
+﻿@model TsaEnergy.Models.Entities.DataSourceItemModel
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Editar</h1>
+
+<h4>Fonte de Dados</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group" id="opcDaName">
+                <span asp-validation-for="opcDaName" class="text-danger"></span>
+                <label asp-for="opcDaName" class="control-label"></label>
+                <input asp-for="opcDaName" class="form-control" />
+            </div>
+            <div class="form-group" id="opcDaProgId">
+                <span asp-validation-for="opcDaProgId" class="text-danger"></span>
+                <label asp-for="opcDaProgId" class="control-label"></label>
+                <input asp-for="opcDaProgId" class="form-control" />
+            </div>
+            <div class="form-group" id="opcDaTag">
+                <span asp-validation-for="opcDaItemId" class="text-danger"></span>
+                <label asp-for="opcDaItemId" class="control-label"></label>
+                <input asp-for="opcDaItemId" class="form-control" />
+            </div>
+            <div class="form-group" id="opcDaSampleThreshold">
+                <span asp-validation-for="opcDaSampleThreshold" class="text-danger"></span>
+                <label asp-for="opcDaSampleThreshold" class="control-label"></label>
+                <input asp-for="opcDaSampleThreshold" class="form-control" />
+            </div>
+            <div class="form-group" id="opcDaSampleValueThreshold">
+                <span asp-validation-for="opcDaSampleValueThreshold" class="text-danger"></span>
+                <label asp-for="opcDaSampleValueThreshold" class="control-label"></label>
+                <input asp-for="opcDaSampleValueThreshold" class="form-control" />
+            </div>
+            <div class="form-group" id="qstTable">
+                <span asp-validation-for="qstTable" class="text-danger"></span>
+                <label asp-for="qstTable" class="control-label"></label>
+                <input asp-for="qstTable" class="form-control" placeholder="" readonly />
+            </div>
+            <input type="hidden" asp-for="@Model.opcDaName" />
+            <div class="form-group">
+            <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Voltar para a Lista</a>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var cc = '@Html.Raw(Json.Serialize(@Model.LstDataSource))';
+    });
+    </script>

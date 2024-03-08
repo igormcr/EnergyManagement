@@ -1,0 +1,809 @@
+﻿@model IEnumerable<TsaEnergy.Models.Entities.DataSourceModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<h1>Fontes de Dados</h1>
+
+<p>
+    <a asp-action="Create">Adicionar Novo</a>
+</p>
+
+<label>Selecione a Fonte de Dados</label>
+<br />
+<select id="dataType">
+    <option value="">-- Por favor selecione a opção --</option>
+    <option value="opcDa">opcDa</option>
+    <option value="SystemVariable">SystemVariable</option>
+    <option value="Cip">Cip</option>
+    <option value="IotGetways">IotGetways</option>
+    <option value="IpEndpoint">IpEndpoint</option>
+    <option value="OpcDaGroup">OpcDaGroup</option>
+    <option value="AllenBradleyClx">AllenBradleyClx</option>
+    <option value="Modbus">Modbus</option>
+    @*<option value="SQLDataSource">SQLDataSource</option>*@
+    @*
+        <option value="AllenBradleyPlc">AllenBradleyPlc</option>
+        <option value="AllenBradleySlc">AllenBradleySlc</option>        
+        <option value="ModbusMaster">ModbusMaster</option>
+        <option value="MQTT">MQTT</option>
+        <option value="Navtech">Navtech</option>
+        <option value="oem6">oem6</option>
+        <option value="Siemens">Siemens</option>
+        <option value="TripleIn">TripleIn</option>
+        <option value="QuestDb">QuestDb</option>
+        <option value="SQLServer">SQLServer</option>*@
+</select>
+<table class="table" id="opcDa" style="display: none">
+    <tr>
+@*         <th>
+            @Html.DisplayNameFor(model => model.opcDaName)
+        </th> *@
+        <th>
+            @Html.DisplayNameFor(model => model.opcDaServer)
+        </th>
+@*         <th>
+            @Html.DisplayNameFor(model => model.opcDaProgId)
+        </th> *@
+        <th>
+            @Html.DisplayNameFor(model => model.opcDaTypeName)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        if (item.opcDaServer != null)
+        {
+            <tr>
+@*                 <td>
+                    @Html.DisplayFor(Model => item.opcDaName)
+                </td> *@
+                <td>
+                    @Html.DisplayFor(Model => item.opcDaServer)
+                </td>
+@*                 <td>
+                    @Html.DisplayFor(Model => item.opcDaProgId)
+                </td> *@
+                <td>
+                    @Html.DisplayFor(Model => item.opcDaTypeName)
+                </td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id" asp-route-type="@item.dataType">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.id" asp-route-type="@item.dataType">Detalhes</a>
+                    <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="@item.dataType">Excluir</a>
+                </td>
+            </tr>
+        }
+    }
+</table>
+<table class="table" id="OpcDaGroup" style="display: none">
+
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.opcDaName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.opcDaProgId)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        if (item.opcDaServer == null)
+        {
+            if (item.opcDaProgId != null)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(Model => item.opcDaName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model => item.opcDaProgId)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.id" asp-route-type="@item.dataType">Editar</a>
+                        <a asp-action="Details" asp-route-id="@item.id" asp-route-type="@item.dataType">Detalhes</a>
+                        <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="@item.dataType">Excluir</a>
+                    </td>
+                </tr>
+            }
+        }
+    }
+</table>
+
+<table class="table" id="questDb" style="display: none">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.questServerIp)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.questTableName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.questDbUser)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.questDbPass)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        if (item.questServerIp != null)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(Model => item.questServerIp)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.questTableName)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.questDbUser)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.questDbPass)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id" asp-route-type="@item.dataType">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.id" asp-route-type="@item.dataType">Detalhes</a> |
+                    <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="@item.dataType">Excluir</a> |
+                </td>
+            </tr>
+        }
+    }
+</table>
+<table class="table" id="sqlServer" style="display: none">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlServerIp)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlTableName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlDbUser)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlDbPass)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        if (item.sqlServerIp != null)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(Model => item.sqlServerIp)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.sqlTableName)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.sqlDbUser)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.sqlDbPass)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id" asp-route-type="@item.dataType">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.id" asp-route-type="@item.dataType">Detalhes</a> |
+                    <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="@item.dataType">Excluir</a> |
+                </td>
+            </tr>
+        }
+    }
+</table>
+<table class="table" id="SystemVariable" style="display: none">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.VariableName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ExpressionString)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TableName)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        if (item.VariableName != null)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(Model => item.VariableName)
+                </td>
+                <td id="vl+@item.id">
+                    @Html.DisplayFor(Model => item.ExpressionString)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.TableName)
+                </td>
+                <td> <div id="return"></div> </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id" asp-route-type="@item.dataType">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.id" asp-route-type="@item.dataType">Detalhes</a>
+                    <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="@item.dataType">Excluir</a>
+                </td>
+            </tr>
+
+        }
+    }
+</table>
+@*Tabela para colocar método do questdb*@
+<table class="table" id="SystemVariableQuestDB" style="display: none">
+    <select id="SystemVariableQuestDBSelect" style="display: none">
+        <option value="">-- Por favor selecione a opção --</option>
+        @{
+            // Create a list to store distinct values
+            List<string> distinctValues = new List<string>();
+
+            foreach (var item in Model)
+            {
+                if (item.QuestDBName != null)
+                {
+                    foreach (var item2 in item.QuestDBName)
+                    {
+                        // Check if the value is not already in the distinct list
+                        if (!distinctValues.Contains(item2))
+                        {
+                            // Add the value to the distinct list
+                            distinctValues.Add(item2);
+                                    <option value="@item2">@item2</option>
+                        }
+                    }
+                }
+            }
+        }
+    </select>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.QuestDBName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QuestDBReturnValue)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QuestDBDatetime)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        @if (item.QuestDBName != null)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(Model => item.QuestDBName)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.QuestDBReturnValue)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model => item.QuestDBDatetime)
+                </td>
+            </tr>
+        }
+    }
+</table>
+<table class="table" id="SQLDataSource" style="display: none">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlDataSource)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlEndPoint)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlUser)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlPw)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.sqlAutentication)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        if (item.sqlDataSource != null)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(Model=> item.sqlDataSource)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model=> item.sqlEndPoint)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model=> item.sqlUser)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model=> item.sqlPw)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model=> item.sqlAutentication)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id" asp-route-type="@item.dataType">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.id" asp-route-type="@item.dataType">Detalhes</a>
+                    <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="@item.dataType">Excluir</a>
+                </td>
+            </tr>
+        }
+    }
+</table>
+<table class="table" id="IotGetways" style="display: none">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ipEndpointName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.commandInCSV)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        if (item.id != 0)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(Model=> item.name)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model=> item.ipEndpointName)
+                </td>
+                <td>
+                    @Html.DisplayFor(Model=> item.commandInCSV)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id" asp-route-type="@item.dataType">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.id" asp-route-type="@item.dataType">Detalhes</a>
+                    <a asp-action="Delete" asp-route-id="@item.id" asp-route-type="@item.dataType">Excluir</a>
+                </td>
+            </tr>
+        }
+    }
+</table>
+<script type="text/javascript">
+
+    function StartRefresh(sysName) {
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("UpdateSysValueAndTimestamp", "DataSourceModel")',
+            data: { "sysName": sysName },
+            success: function (result, status, xhr) {
+                if (result != null) {
+                    const resultsplit = result.data.split(",");
+                    $("#vl\\+" +id).text(resultsplit[0]);
+                    $("#ts\\+" + id).text(resultsplit[1]);
+                }
+
+            },
+            error: function (xhr, status, error) {
+                alert("Ocorreu um erro ao atualizar.Entre em contato com o Administrador");
+                console.log(JSON.stringify(xhr));
+            }
+
+
+        });
+    }
+
+        $(document).ready(function() {
+        $('.update-button').click(function(e) {
+            e.preventDefault();
+
+            var row = $(this).closest('tr'); // Get the closest row element
+            var id = $(this).data('id'); // Get the data-id attribute or any other attribute to identify the row
+
+            $.ajax({
+                url: '/DataSourceController/Update', // Replace Controller and Action with the appropriate values
+                type: 'GET',
+                data: { id: id },
+                success: function(result) {
+                    row.html(result); // Update the content of the row with the updated content
+                }
+            });
+        });
+    });
+
+    let selectElement = document.getElementById("dataType");
+    selectElement.addEventListener('change', (event) => {
+        switch ($("#dataType option:selected").text()) {
+            case "AllenBradleyClx":
+                $('#allenBradleyClx').css("display", "");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#allenBradleySlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+
+            case "AllenBradleyPlc":
+                $('#allenBradleyPlc').css("display", "");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleySlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+
+            case "AllenBradleySlc":
+                $('#allenBradleySlc').css("display", "");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+
+            // case "ModbusSlave":
+            //     $('#allenBradleySlc').css("display", "none");
+            //     $('#allenBradleyClx').css("display", "none");
+            //     $('#allenBradleyPlc').css("display", "none");
+            //     $('#modbusSlave').css("display", "");
+            //     $('#modbusMaster').css("display", "none");
+            //     $('#mqtt').css("display", "none");
+            //     $('#navtech').css("display", "none");
+            //     $('#oem6').css("display", "none");
+            //     $('#opcDa').css("display", "none");
+            //     $('#siemens').css("display", "none");
+            //     $('#tripleIn').css("display", "none");
+            //     $('#sqlServer').css("display", "none");
+            //     $('#questDb').css("display", "none");
+            //     $('#SystemVariable').css("display", "none");
+            //     break;
+
+            case "Modbus":
+                $('#Modbus').css("display", "");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "MQTT":
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "Navtech":
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "oem6":
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "opcDa":
+                $('#OpcDaGroup').css("display", "");
+                $('#OpcDa').css("display", "");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "OpcDaGroup":
+                $('#OpcDaGroup').css("display", "");
+                $('#OpcDa').css("display", "");
+                $('#SQLDataSource').css("display", "none");
+                $('#Cip').css("display", "none");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#opcDa').css("display", "none");
+                break;
+            case "Siemens":
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "TripleIn":
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "SQLServer":
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "");
+                $('#questDb').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                break;
+            case "QuestDb":
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "");
+                $('#SystemVariable').css("display", "none");
+                $('#SystemVariableQuestDB').css("display", "none");
+                $('#SQLDataSource').css("display", "none");
+                $('#Cip').css("display", "none");
+                break;
+            case "SystemVariable":
+                $('#SystemVariableQuestDB').css("display", "");
+                $('#SystemVariableQuestDBSelect').css("display", "");                
+                $('#SystemVariable').css("display", "");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                
+                $('#SystemVariableQuestDB').css("display", "none");
+                $('#SQLDataSource').css("display", "none");
+                $('#Cip').css("display", "none");
+                break;
+            case "Cip":
+                $('#Cip').css("display", "");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#SQLDataSource').css("display", "none");
+                $('#SystemVariable').css("display", "none");
+                $('#SystemVariableQuestDB').css("display", "none");
+                $('#SQLDataSource').css("display", "none");
+                break;
+            case "SQLDataSource":
+                $('#SQLDataSource').css("display", "");
+                $('#Cip').css("display", "none");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#opcDa').css("display", "none");
+                break;
+            case "IpEndpoint":
+                $('#IpEndpoint').css("display", "");
+                $('#OpcDaGroup').css("display", "none");
+                $('#SQLDataSource').css("display", "none");
+                $('#Cip').css("display", "none");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#opcDa').css("display", "none");
+                break;
+            case "IotGetways":
+                $('#IotGetways').css("display", "");
+                $('#IpEndpoint').css("display", "none");
+                $('#OpcDaGroup').css("display", "none");
+                $('#SQLDataSource').css("display", "none");
+                $('#Cip').css("display", "none");
+                $('#allenBradleySlc').css("display", "none");
+                $('#allenBradleyClx').css("display", "none");
+                $('#allenBradleyPlc').css("display", "none");
+                $('#modbusSlave').css("display", "none");
+                $('#modbusMaster').css("display", "none");
+                $('#mqtt').css("display", "none");
+                $('#navtech').css("display", "none");
+                $('#oem6').css("display", "none");
+                $('#opcDa').css("display", "none");
+                $('#siemens').css("display", "none");
+                $('#tripleIn').css("display", "none");
+                $('#sqlServer').css("display", "none");
+                $('#questDb').css("display", "none");
+                $('#opcDa').css("display", "none");
+                break;
+        }
+    });
+
+    // Get references to the select element and the table
+    var selectElementQuestDB = document.getElementById('SystemVariableQuestDBSelect');
+    var tableElement = document.getElementById('SystemVariableQuestDB');
+
+    // Add an event listener for changes to the select element
+    selectElementQuestDB.addEventListener('change', function () {
+        // Get the selected value
+        var selectedValue = selectElementQuestDB.value;
+
+        // Hide the table by default
+        tableElement.style.display = 'none';
+
+        if (selectedValue != "" ) {
+            // Show the table
+            tableElement.style.display = '';
+
+            // Define originalTableState as an object if it's not already defined
+            if (!originalTableState) {
+                var originalTableState = {};
+            }
+
+            if (originalTableState && originalTableState.rows) {
+                tableElement.innerHTML = originalTableState.rows.join('');
+                tableElement.style.display = '';
+            }
+
+        }
+
+            // Loop through the table rows and hide/show them based on the selected value
+            var rows = tableElement.getElementsByTagName('tr');
+            for (var i = 1; i < rows.length; i++) { // Skip the header row
+                var row = rows[i];
+                var cell = row.getElementsByTagName('td')[0]; // Assuming the first cell contains the value
+
+                // Check if the cell's value matches the selected value
+                if (cell.textContent.trim() === selectedValue) {
+                    row.style.display = ''; // Show the row
+                } else {
+                    row.style.display = 'none'; // Hide the row
+                }
+            }
+        
+            // If no value is selected, revert to the original state
+            if (originalTableState.rows) {
+                tableElement.innerHTML = originalTableState.rows.join('');
+                tableElement.style.display = '';
+            }
+        
+    });
+</script>

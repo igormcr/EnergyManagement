@@ -1,0 +1,308 @@
+﻿@*@model IEnumerable<TsaEnergy.Models.Entities.DataSourceItemModel>
+
+@{
+    ViewData["Title"] = "Create";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/font-awesome.min.css" rel="stylesheet">
+<style>
+    select {
+        font-family: fontAwesome
+    }
+</style>
+
+<h1>Criar</h1>
+
+<h4>Gráfico</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="dashboard" class="control-label">Nome do Equipamento</label>
+                <select class="form-control" id="dashboardid" asp-for="dashboard" asp-items="ViewBag.dashboardId" readonly></select>
+                <span asp-validation-for="dashboard" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="title" class="control-label">Título do Gráfico</label>
+                <input asp-for="title" id="title" class="form-control" />
+                <span asp-validation-for="title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="type" class="control-label">Tipo do Gráfico</label>
+                <select class="form-control form-select" id="typeid" asp-for="type" required>
+                    <option>Por favor selecione um</option>
+                    <option value="graph"> Grafico</option>
+                    <option value="table">Tabela</option>
+                    <option value="piechart">Pizza</option>
+                    <option value="histogram">Histograma</option>
+                    <option value="timeseries"> TimeSeries</option>
+                </select>
+                <span asp-validation-for="type" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group" id="OpcDa">
+                <label for="table">Selecione o Grupo OpcDa:</label>
+                <select class="form-control" id="table" name="table" required>
+                    <option>Selecione uma opção</option>
+                    @foreach (var item in (IEnumerable<SelectListItem>)ViewData["OpcDaSelectList"])
+                    {
+                        <option value="@item.Value" data-opcdaname="@item.Text" data-url="@Url.Action("GetOpcDaItems", "PanelsGrafanas")">@item.Text</option>
+                    }
+                </select>
+                <div id="variableSelectContainer">
+                    <label>Selecione a Variável</label>
+                    <select class="form-control" id="variable" name="variable" required>
+
+                        <option>Nenhuma Opção Selecionada</option>
+                        <!-- Opções do select -->
+                    </select>
+                </div>
+            </div>
+
+            <input type="hidden" id="selectedTable" name="selectedTable" />
+            <input type="hidden" id="selectedVariable" name="selectedVariable" />
+
+
+            <div class="form-group">
+                <label asp-for="aggregation" class="control-label">Tipo de Associação</label>
+                <select class="form-control form-select" id="aggregation" asp-for="aggregation">
+                    <option value="">Opcional</option>
+                    <option value="count">Count</option>
+                    <option value="max">Max</option>
+                    <option value="min">Min</option>
+                    <option value="avg">Média</option>
+                    <option value="sum">Soma</option>
+                </select>
+                <span asp-validation-for="aggregation" class="text-danger"></span>
+            </div>
+            <div class="form-group" id="aggregationvar" style="display:none">
+                <label asp-for="aggregationvar" class="control-label">Aggregation:</label>
+                <select class="form-control form-select" id="aggregationvar" asp-for="aggregationvar">
+                    <option value="">Selecione a variável</option>
+                    @foreach (var item in (IEnumerable<SelectListItem>)ViewData["variableId"])
+                    {
+                        <option value="@item.Text">@item.Text</option>
+                    }
+                </select>
+                <span asp-validation-for="aggregationvar" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="groupby" class="control-label">Group By</label>
+                <select class="form-control form-select" id="groupby" asp-for="groupby">
+                    <option value="">Opcional</option>
+                    <option value="Sim">Sim</option>
+                </select>
+                <span asp-validation-for="groupby" class="text-danger"></span>
+            </div>
+            <div class="form-group" id="groupbyvar" style="display:none">
+                <label asp-for="groupbyvar">Group By:</label>
+                <select class="form-control" id="groupbyvar" asp-for="groupbyvar">
+                    <option value="">Selecione a variável</option>
+                    @foreach (var item in (IEnumerable<SelectListItem>)ViewData["variableId"])
+                    {
+                        <option value="@item.Text">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="limit" class="control-label">Limite (opcional)</label>
+                <input asp-for="limit" id="limit" class="form-control" />
+                <span asp-validation-for="limit" class="text-danger"></span>
+            </div>
+            <div class="form-group" id="orderbyvar">
+                <label asp-for="orderbyvar">Order By: </label>
+                <select class="form-control" id="orderbyvar" asp-for="orderbyvar">
+                    <option value="">Selecione a variável</option>
+                    @foreach (var item in (IEnumerable<SelectListItem>)ViewData["variableId"])
+                    {
+                        <option value="@item.Text">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group" id="ordenation" style="display:none">
+                <label asp-for="ordenation" class="control-label">Ordenation</label>
+                <select class="form-control form-select" id="ordenation" asp-for="ordenation">
+                    <option value="">Opcional</option>
+                    <option value="ASC">ASC</option>
+                    <option value="DESC">DESC</option>
+                </select>
+            </div>
+
+            <div id="iframeContainer" style="display:none">
+                @Html.Partial("_PreviewPartial", new { PreviewSrc = ViewBag.PreviewSrc })
+            </div>
+
+            <div class="form-group">
+                <input type="submit" id="btnCriar" value="Criar" class="btn btn-success float-right" style="display:none" />
+            </div>
+
+
+        </form>
+
+        <div>
+            <button id="btnPreview" class="btn btn-danger">Preview</button>
+        </div>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Voltar para lista</a>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        let selectElement = document.getElementById("groupby");
+        selectElement.addEventListener('change', (event) => {
+            if ($("#groupby option:selected").text() === "Sim") {
+                $('#groupbyvar').css("display", "");
+                $('#ordenation').css("display", "");
+            }
+        });
+        let selectElement2 = document.getElementById("aggregation");
+        selectElement2.addEventListener('change', (event) => {
+            if ($("#aggregation option:selected").text() != "") {
+                $('#aggregationvar').css("display", "");
+            }
+        });
+        $("#btnPreview").click(function () {
+            $.ajax({
+                url: "@Url.Action("UpdateIframeSrc", "PanelsGrafanas")",
+                method: "GET",
+                success: function (data) {
+                    $("#iframeContainer").html(data);
+                }
+            });
+        });
+        $("#btnPreview").click(function () {
+            $('#btnCriar').css("display", "");
+            $('#iframeContainer').css("display", "");
+            var formData = {
+                title: $("#title").val(),
+                type: $("#typeid").val(),
+                dashboard: $("#dashboardid").val(),
+                table: $("#table").val(),
+                variable: $("#variable").val(),
+                aggregation: $("#aggregation").val(),
+                aggregationvar: $("#aggregationvar option:selected").val(),
+                groupby: $("#groupby").val(),
+                groupbyvar: $("#groupbyvar option:selected").val(),
+                limit: $("#limit").val(),
+                orderbyvar: $("#orderbyvar option:selected").val(),
+                ordenation: $("#ordenation option:selected").val()
+            };
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("CreatePreview", "PanelsGrafanas")",
+                data: formData,
+                success: function (response) {
+                    $("#previewContainer").html(response);
+                },
+                error: function (error) {
+                    // Lida com erros, se necessário
+                }
+            });
+        });
+    });
+
+    document.getElementById('table').addEventListener('change', function () {
+        var selectedOption = this.options[this.selectedIndex];
+        var opcDaName = selectedOption.getAttribute('data-opcdaname');
+        var url = selectedOption.getAttribute('data-url');
+        var variableSelectContainer = document.getElementById('variableSelectContainer');
+
+        if (opcDaName) {
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: { opcDaName: opcDaName },
+                success: function (response) {
+                    variableSelectContainer.innerHTML = response;
+                }
+            });
+        } else {
+            variableSelectContainer.innerHTML = ''; // Limpa as opções se nada estiver selecionado
+        }
+        $('#variableSelectContainer').css("display", "");
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var addGraphButton = document.getElementById('btnCriar');
+        addGraphButton.addEventListener('click', function () {
+            var selectedTable = document.getElementById('table').value;
+            var selectedVariable = document.getElementById('variable').value;
+
+            document.getElementById('selectedTable').value = selectedTable;
+            document.getElementById('selectedVariable').value = selectedVariable;
+
+            //document.getElementById('trendForm').submit();
+        });
+
+        document.getElementById('table').addEventListener('change', function () {
+            var selectedOption = this.options[this.selectedIndex];
+            var opcDaName = selectedOption.getAttribute('data-opcdaname');
+            var url = selectedOption.getAttribute('data-url');
+            var variableSelectContainer = document.getElementById('variableSelectContainer');
+
+            if (opcDaName) {
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    data: { opcDaName: opcDaName },
+                    success: function (response) {
+                        variableSelectContainer.innerHTML = response;
+                        var variableSelect = document.getElementById('variable');
+                        var query = 'select Name, Datetime, cast(Value as float) as Value from {0} where name = \'{1}\' and $__timeFilter(datetime)';
+                        var tableValue = selectedOption.value;
+                        var variableValue = variableSelect.value;
+                        var queryValue = query.replace('{0}', tableValue).replace('{1}', variableValue);
+                        variableSelect.setAttribute('data-query', queryValue);
+                    }
+                });
+            } else {
+                variableSelectContainer.innerHTML = '';
+            }
+        });
+    });
+
+    function updateQueryValue(selectElement) {
+        var variableSelect = document.getElementById('variable');
+        var variableValue = variableSelect.value;
+        var tableValue = selectElement.value;
+        var query = 'select Name, Datetime, cast(Value as float) as Value from {0} where name = \'{1}\' and $__timeFilter(datetime)';
+
+        var queryValue = query.replace('{0}', tableValue).replace('{1}', variableValue);
+
+        // Definir o valor da query no atributo data-query
+        variableSelect.setAttribute('data-query', queryValue);
+
+        document.getElementById('text').value = queryValue;
+
+        // Enviar o valor da query para o método CreateGraph
+        var url = variableSelect.getAttribute('data-url');
+        var opcDaName = selectElement.options[selectElement.selectedIndex].getAttribute('data-opcdaname');
+
+        if (opcDaName) {
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: { opcDaName: opcDaName },
+                success: function (response) {
+                    document.getElementById('variableSelectContainer').innerHTML = response;
+
+                    // Aqui você pode pegar o valor da query e enviar para a Controller
+                    var queryToSend = variableSelect.getAttribute('data-query');
+                    sendQueryToController(queryToSend);
+                }
+            });
+        }
+    }
+
+
+
+</script>
+*@

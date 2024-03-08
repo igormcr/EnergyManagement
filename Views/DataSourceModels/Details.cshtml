@@ -1,0 +1,162 @@
+﻿@model TsaEnergy.Models.Entities.DataSourceModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>DataSourceModel</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaServer)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.opcDaServer)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaTypeName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.opcDaTypeName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.opcDaName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.opcDaProgId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.opcDaProgId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlDataSource)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlDataSource)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlEndPoint)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlEndPoint)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlDataItem)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlDataItem)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlUser)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlUser)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlPw)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlPw)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlAutentication)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlAutentication)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.questServerIp)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.questServerIp)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.questTableName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.questTableName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.questDbUser)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.questDbUser)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.questDbPass)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.questDbPass)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlServerIp)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlServerIp)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlTableName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlTableName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlDbUser)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlDbUser)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.sqlDbPass)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.sqlDbPass)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.VariableName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.VariableName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ExpressionString)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ExpressionString)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.TableName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TableName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ipEndpointName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ipEndpointName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.commandInCSV)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.commandInCSV)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
