@@ -24,7 +24,7 @@
     <div class="card-body">
         <!-- HTML DO NAV TAB-->
         <div class="row">
-            <h2 style="text-align: center;">@Model.asset.name </h2>
+            @* <h2 style="text-align: center;">@Model. </h2> *@
         </div>
 
 
@@ -47,7 +47,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a href="@Url.Action("Create", "PanelsGrafanas", new { id = Model.asset.id })" class="btn">Criar Gráfico</a>
+                        @* <a href="@Url.Action("Create", "PanelsGrafanas", new { id = Model.asset.id })" class="btn">Criar Gráfico</a> *@
                     </li>
                 </ul>
             </div>
@@ -158,7 +158,7 @@
 
 
         <!--PASTAS DOS MODELOS-->
-                <script>
+        @*         <script>
         document.addEventListener('DOMContentLoaded', function () {
         // Obtém a parte final da URL para extrair o assetId
         var url = window.location.href;
@@ -237,9 +237,9 @@
         container.style.display = 'block';
         }
         });
-        </script> 
+        </script> *@
         <!--SCRIPT DAS PASTAS-->
-           <script>
+        @*    <script>
         document.addEventListener('DOMContentLoaded', function () {
 
         var radioButtons = document.querySelectorAll('input[name="SelectedDocumentOption"]');
@@ -346,7 +346,7 @@
 
         });
 
-        </script>
+        </script> *@
 
         <script>
             function hasContentInUL() {
@@ -514,7 +514,7 @@
                 </style>
 
                 <!--OLD-->
-                       <style>
+                @*          <style>
                 .bottom-section {
                 border: 1px solid #000;
                 padding: 10px;
@@ -525,7 +525,7 @@
                 background-color: #f8f8f8;
                 padding: 20px;
                 }
-                </style>
+                </style> *@
 
                 <!--LISTA DOS ARQUIVOS-->
                 <style>
@@ -582,7 +582,7 @@
                                 <div class="col-md-12">
                                     <div class="row">
                                         <!-- Video Gallery - START -->
-                                        @foreach (var i in Model.medias)
+                                        @* @foreach (var i in Model.medias)
                                         {
                                         @if (i.type.Replace("video/", "") == "mp4")
                                         {
@@ -592,7 +592,7 @@
                                         </div>
                                         </div>
                                         }
-                                        }
+                                        }*@
                                     </div>
                                 </div>
                             </div>
@@ -605,7 +605,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
-                                    @foreach (var i in Model.factoryMedias)
+                                    @*@foreach (var i in Model.factoryMedias)
                                     {
                                     @switch (i.Media.type)
                                     {
@@ -640,7 +640,7 @@
                                     </div>
                                     break;
                                     }
-                                    }
+                                    }*@
                                 </div>
 
                             </div>
@@ -1031,59 +1031,26 @@
     var dash = new Array();
     $(document).ready(function () {
         //create abas dinamicas
-
         dynamicTabs();
     });
 
     function dynamicTabs() {
-        var tags = @Html.Raw(Json.Serialize(Model.listDashboard));
+        var tags = [{ "name": "ativodeteste", "grafanaCode": "/d/f8be625f-c342-4c8c-9338-e13534b3db93/ativodeteste", "nameAsset": "AtivoDeTeste", "assetId": 11, "id": 3, "createdBy": "teste@teste.com", "modifiedBy": null, "createdDate": "2024-03-11T16:31:06.7354559", "modifiedDate": null }];
         for (var i = 0; i < tags.length; i++) {
             $("#myTab").first().append("<li class='nav-item'><a class='nav-link dynamic-tab' id='tab-" + tags[i].name + "' data-tab-index='" + i + "' data-toggle='tab' href='#tab" + tags[i].name + "' role='tab' aria-controls='t" + tags[i].name + "' aria-selected='false' onclick=disableExcept('two')>" + "Dashboard" + "</a></li>");
-            $("#myTabContent").append("@Html.Raw(ViewBag.MyTabContent)");
-            //$("#myTabContent").append('<input type="button" id="Save" value="CriarDataLinkAtivoPai" class="btn btn-primary col-4 float-lg-right">');
+            $("#myTabContent").append("<div id='two' role='tabpanel' aria-labelledby='tabativodeteste' style='overflow-x:auto;' > <iframe id ='two'  src='http://localhost:3000/d/f8be625f-c342-4c8c-9338-e13534b3db93/ativodeteste?orgId=1&theme=light&kiosk=tv&kiosk-type=tv_no_sidebar&edit=true' width='100%' height='600'  frameborder='0' allowtransparency='true'></iframe><br><button type='button' class='btn btn-success' onclick='criarPainel()'>Adicionar Gráfico</button><br><br><input type='hidden' id='hiddenGraph' name='uid' value='f8be625f-c342-4c8c-9338-e13534b3db93' /><select id='selectChart'><option value= >Selecione um gráfico</option><option value='1 - Panel Title'>1 - Panel Title</option></select><br><br><button type='button' class='btn btn-secondary' onclick='editarPainel()'>Editar Gráfico</button><input type='hidden' id='hiddenEdit' name='uid' value='f8be625f-c342-4c8c-9338-e13534b3db93' /><button type='button' class='btn btn-danger' onclick='excluirPainel()'>Excluir Gráfico</button><input type='hidden' id='uidHidden' name='uid' value='f8be625f-c342-4c8c-9338-e13534b3db93' /></div>");
+            $("#myTabContent").append('<input type="button" id="Save" value="CriarDataLinkAtivoPai" class="btn btn-primary col-4 float-lg-right">');
             dash.push(tags[i].name);
             numberDiv++;
             myDivArray.push(Model.id);
         }
     }
-    function excluirPainel() {
-        var selecao = document.getElementById("selectChart").value;
-        var uid = document.getElementById("uidHidden").value;
 
-        $.ajax({
-            url: '/PanelsGrafanas/Delete',
-            type: 'GET',
-            data: { selectedValue: selecao, uid: uid },
-            success: function (data) {
-                alert("Gráfico excluído com sucesso");
-                location.reload();
-            },
-            error: function () {
-                alert("Erro ao excluir o gráfico.");
-            }
-        });
-    }
-    function editarPainel() {
-        var selecao = document.getElementById("selectChart").value;
-        var uid = document.getElementById("hiddenEdit").value;
-
-        $.ajax({
-            url: '/PanelsGrafanas/Edit',
-            type: 'GET',
-            data: { selectedValue: selecao, uid: uid },
-            success: function (data) {
-                window.location.href = '/PanelsGrafanas/Edit?selectedValue=' + selecao + '&uid=' + uid; // Redireciona para a tela de edição
-            },
-            error: function () {
-                alert("Erro ao editar o gráfico.");
-            }
-        });
-    }
     function criarPainel() {
         var uid = document.getElementById("hiddenGraph").value;
         $.ajax({
             type: "GET",
-            url: '@Url.Action("Create", "PanelsGrafanas")' + '?id=' + uid,
+            url: '/PanelsGrafanas/Create' + '?id=' + uid,
             success: function () {
                 window.location.replace('/PanelsGrafanas/Create?id=' + uid);
             },
@@ -1091,65 +1058,66 @@
                 alert("Erro ao criar o painel.");
             }
         });
-        // }
-        function loadDashboardView() {
-            $.ajax({
-                type: "GET",
-                url: '@**@Url.Action("DashboardViewWiki", "Wiki")',
-                data: { "id": @**@Model.asset.id  , "name": dash.toString() }, ////adicionar o Asset.id no lugar do json
-                success: function (result, status, xhr) {
-                    if (result.success == true) {
-                        let _grafana = result.message.split("/");
+    }
 
-                        var _urlDash = result.data.split("*");
+    function loadDashboardView() {
+        $.ajax({
+            type: "GET",
+            url: 'Url.Action("DashboardViewWiki", "Wiki")',
+            data: { "id": Model.asset.id, "name": dash.toString() }, ////adicionar o Asset.id no lugar do json
+            success: function (result, status, xhr) {
+                if (result.success == true) {
+                    let _grafana = result.message.split("/");
 
-                        for (var i = 0; i < dash.length; i++) {
-                            //alert("dashboard" + dash[i]);
-                            //alert(_urlDash[i]);
-                            document.getElementById("dashboard" + dash[i]).src = _urlDash[i].toString();
-                        }
+                    var _urlDash = result.data.split("*");
+
+                    for (var i = 0; i < dash.length; i++) {
+                        document.getElementById("dashboard" + dash[i]).src = _urlDash[i].toString();
                     }
-                },
-                error: function (xhr, status, error) {
-                    console.log(JSON.stringify(xhr));
                 }
+            },
+            error: function (xhr, status, error) {
+                console.log(JSON.stringify(xhr));
             }
-            );
-        }
-        function loadPanelView() {
-            $.ajax({
-                type: "GET",
-                url: '@**@Url.Action("PanelViewWiki", "Wiki")',
-                data: { "id": @**@Model.asset.id },
-                success: function (result, status, xhr) {
-                    if (result.success) {
-                        let _grafana = result.message.split("/");
-                        let _urlPanel = result.data.split("*");
-                        for (let i = 0; i < panels.length; i++) {
-                            document.getElementById("panel" + panels[i]).src = _urlPanel[i].toString();
-                        }
-                    }
-                },
-                error: function (xhr, status, error) {
-                    console.log(JSON.stringify(xhr));
-                }
-            });
-        }
-        function disableExcept(divId) {
-            for (let i = 0; i < myDivArray.length; i++) {
-                if (myDivArray[i] === divId || myDivArray[i].startsWith('tab')) {
-                    $('#' + myDivArray[i]).show();
-                } else {
-                    $('#' + myDivArray[i]).hide();
-                }
-            }
-        }
-        function showWikiDiv() {
-            document.getElementById('one').style.display = 'none';
-            document.getElementById('wikiDivToShow').style.display = 'block';
-        }
+        });
+    }
 
+    function loadPanelView() {
+        $.ajax({
+            type: "GET",
+            url: 'Url.Action("PanelViewWiki", "Wiki")',
+            data: { "id": Model.asset.id },
+            success: function (result, status, xhr) {
+                if (result.success) {
+                    let _grafana = result.message.split("/");
+                    let _urlPanel = result.data.split("*");
+                    for (let i = 0; i < panels.length; i++) {
+                        document.getElementById("panel" + panels[i]).src = _urlPanel[i].toString();
+                    }
+                }
+            },
+            error: function (xhr, status, error) {
+                console.log(JSON.stringify(xhr));
+            }
+        });
+    }
+
+    function disableExcept(divId) {
+        for (let i = 0; i < myDivArray.length; i++) {
+            if (myDivArray[i] === divId || myDivArray[i].startsWith('tab')) {
+                $('#' + myDivArray[i]).show();
+            } else {
+                $('#' + myDivArray[i]).hide();
+            }
+        }
+    }
+
+    function showWikiDiv() {
+        document.getElementById('one').style.display = 'none';
+        document.getElementById('wikiDivToShow').style.display = 'block';
+    }
 </script>
+
 @*
 <script>
     $(document).ready(function () {

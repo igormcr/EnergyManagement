@@ -47,21 +47,21 @@ namespace TsaEnergy.Controllers
             model.asset = listasset[0];
             return View(model);
         }
-        public IActionResult Details(int id)
-        {
-            var model = new ViewAssetWiki();
-            //model.medias = new List<Media>();
-            //var listAssetMedia = _context.Media.ToList();
-            //var tablecontrol = _context.TableControls.ToList();
-            //foreach (var i in listAssetMedia)
-            //{
-            //    i.path = i.path.Replace("wwwroot", "");
-            //    model.medias.Add(i);
-            //}
-            var selectedAsset = _context.Asset.FirstOrDefault(asset => asset.id == id);
-            model.asset = selectedAsset;
-            return View(model);
-        }
+        //public IActionResult Details(int id)
+        //{
+        //    var model = new ViewAssetWiki();
+        //    //model.medias = new List<Media>();
+        //    //var listAssetMedia = _context.Media.ToList();
+        //    //var tablecontrol = _context.TableControls.ToList();
+        //    //foreach (var i in listAssetMedia)
+        //    //{
+        //    //    i.path = i.path.Replace("wwwroot", "");
+        //    //    model.medias.Add(i);
+        //    //}
+        //    var selectedAsset = _context.Asset.FirstOrDefault(asset => asset.id == id);
+        //    model.asset = selectedAsset;
+        //    return View(model);
+        //}
 
         public string GetGrafanaUrl(string servidor)
         {
@@ -107,7 +107,7 @@ namespace TsaEnergy.Controllers
         }
 
 
-        public IActionResult AssetWiki(int? id)
+        public IActionResult Details(int? id)
         {
             ViewBag.Id = id;
             string selectContent = "";
@@ -382,11 +382,17 @@ namespace TsaEnergy.Controllers
 
                 if (response.IsSuccessStatusCode)
                 {
-                    var dashboard = await response.Content.ReadAsAsync<GrafanaDash>();
-                    List<string> chartNames = dashboard.dashboard.panels
-                        .Select((panel, index) => $"{index + 1} - {panel.title}")
-                        .ToList();
-                    return chartNames;
+                    try
+                    {
+                        var dashboard = await response.Content.ReadAsAsync<GrafanaDash>();
+                        List<string> chartNames = dashboard.dashboard.panels
+                            .Select((panel, index) => $"{index + 1} - {panel.title}")
+                            .ToList();
+                        return chartNames;
+                    }
+                    catch (Exception ex) { List<string> chartNames = new List<string>() ; chartNames.Add("first"); chartNames[0] = "error"; return chartNames; }
+
+                    
                 }
 
                 else

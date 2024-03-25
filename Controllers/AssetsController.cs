@@ -543,6 +543,7 @@ namespace TsaEnergy.Controllers
                 grafana.editable = true;
                 grafana.AssetId = id;
                 grafana.title = title;
+                grafana.refresh = "";
 
                 var response = await PostDashboard(grafana);
                 grafana.uid = response.message;
@@ -564,8 +565,6 @@ namespace TsaEnergy.Controllers
             int count = 0;
             try
             {
-                if (ModelState.IsValid)
-                {
                     if (grafanas.AssetId == null)
                     {
                         retorno.message += "<br/>" + "Você precisa informar o Equipamento para o dashboard!";
@@ -669,11 +668,7 @@ namespace TsaEnergy.Controllers
                         retorno.message = "Informações invalidas (" + count + ")" + retorno.message;
                         retorno.success = false;
                     }
-                }
-                else
-                {
-                    retorno.message = "Preencha todos os campos corretamente!";
-                }
+                
             }
             catch (Exception ex)
             {

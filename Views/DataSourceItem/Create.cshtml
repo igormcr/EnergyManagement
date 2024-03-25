@@ -8,10 +8,12 @@
 @if (!string.IsNullOrWhiteSpace(TempData["message"] as string))
 {
 
-    <div class="alert alert-danger">
+    <div class="alert alert-danger"style="height:10%">
         <div>@TempData["message"].ToString()</div>
     </div>
+    <br><br />
 }
+
 <div id="selectData">
     <h1>Criação</h1>
     <select id="dataType">
